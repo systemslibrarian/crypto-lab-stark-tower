@@ -386,11 +386,13 @@ test('FRI: a superseded fold cannot repaint evidence for older controls', async 
 
 // ════════════ Exhibit 4 — proof size and the query-model calculator ════════════
 
-test('proof size: the benchmark table matches the chart and the size ordering the README claims', async ({ page }) => {
+test('proof size: the illustrative table matches the chart and explains the comparison scope', async ({ page }) => {
   const rows = await page.locator('#size-table tbody tr').evaluateAll((trs) =>
     trs.map((r) => Array.from(r.querySelectorAll('td')).map((td) => td.textContent ?? '')),
   );
   expect(rows.length).toBeGreaterThan(3);
+  await expect(page.locator('#exhibit-4')).toContainText('Verification time in milliseconds is distinct from on-chain gas');
+  await expect(page.locator('#size-table')).toContainText('Illustrative verify time');
   const bytes = rows.map((r) => Number(r[2].replace(/[^0-9]/g, '')));
   const bySystem = new Map(rows.map((r, i) => [r[0], bytes[i]]));
 
@@ -398,9 +400,9 @@ test('proof size: the benchmark table matches the chart and the size ordering th
   expect(bySystem.get('PLONK (SNARK)')).toBe(400);
   const starks = rows.filter((r) => !r[0].includes('SNARK')).map((r) => Number(r[2].replace(/[^0-9]/g, '')));
   for (const s of starks) {
-    expect(s, 'STARK proofs are 45-200 KB').toBeGreaterThanOrEqual(45 * 1024);
+    expect(s, 'illustrative STARK values start at 45 KiB').toBeGreaterThanOrEqual(45 * 1024);
     expect(s).toBeLessThanOrEqual(200 * 1024);
-    expect(s, 'orders of magnitude above a SNARK proof').toBeGreaterThan(300 * bySystem.get('Groth16 (SNARK)')!);
+    expect(s, 'illustrative ratio on the chart').toBeGreaterThan(300 * bySystem.get('Groth16 (SNARK)')!);
   }
 
   // The log-scaled chart plots exactly the table's numbers.
@@ -411,19 +413,19 @@ test('proof size: the benchmark table matches the chart and the size ordering th
   expect(chart.map((c) => Number(c[1].replace(/,/g, '')))).toEqual(bytes);
 });
 
-test('proof size: this demo measures its own proof, and JSON transport is bigger than the binary count', async ({ page }) => {
+test('proof size: the measured UTF-8 JSON size and word estimate describe the same toy proof', async ({ page }) => {
   const measured = page.locator('#size-measured');
-  await expect(measured).toContainText('compact binary model', { timeout: 30_000 });
+  await expect(measured).toContainText('32-byte-word estimate', { timeout: 30_000 });
   const text = await measured.innerText();
 
   expect(numAfter(text, 'N=')).toBe(16);
   expect(numAfter(text, 'blowup')).toBe(8);
   expect(Number(/(\d+) queries/.exec(text)![1])).toBe(8);
-  const binary = numAfter(text, 'is about');
-  const json = numAfter(text, 'JSON transport encoding is');
-  expect(binary).toBeGreaterThan(0);
-  expect(json, 'decimal digits and hex paths cost more than 32-byte words').toBeGreaterThan(binary);
-  expect(text).toContain('neither establishes production security');
+  const estimate = numAfter(text, 'estimate of');
+  const json = numAfter(text, 'UTF-8 JSON serialization is');
+  expect(estimate).toBe(23296);
+  expect(json, 'UTF-8 size independently measured for the ordinary n=16 proof').toBe(39479);
+  expect(text).toContain('do not establish production security');
 });
 
 test('query-model calculator: arithmetic, classifications and authentication bytes stay consistent', async ({ page }) => {
@@ -497,7 +499,7 @@ test('query-model calculator: toy parameters keep 24 heuristic and all stronger 
 async function proveE2E(page: Page, mode: 'prove' | 'corrupt'): Promise<string> {
   await blank(page, 'e2e-status', 'e2e-checks');
   await page.locator(`#e2e-${mode}`).click();
-  await expect(page.locator('#e2e-status')).toContainText(mode === 'corrupt' ? 'TAMPERED' : 'The proof is', { timeout: 60_000 });
+  await expect(page.locator('#e2e-status')).toContainText(mode === 'corrupt' ? 'TAMPERED' : '32-byte-word estimate is', { timeout: 60_000 });
   return page.locator('#e2e-status').innerText();
 }
 
@@ -548,10 +550,10 @@ test('prove: the succinctness counters are internally consistent', async ({ page
   const [proofBytes, seen, bits] = s.tiles;
   expect(seen, 'committed values seen = trace openings + FRI openings').toBe(s.unique + s.fri);
   expect(bits, 'capacity model: queries x log2(blowup) = 8 x 3').toBe(24);
-  expect(proofBytes, 'the tile repeats the byte count from the status line').toBe(numAfter(status, 'The proof is'));
+  expect(proofBytes, 'the tile repeats the byte count from the status line').toBe(numAfter(status, '32-byte-word estimate is'));
 
   const hint = await page.locator('#e2e-succinct').innerText();
-  const jsonBytes = numAfter(hint, 'hex paths — is');
+  const jsonBytes = numAfter(hint, 'UTF-8 JSON serialization is');
   expect(jsonBytes).toBeGreaterThan(proofBytes);
   expect(Number(/is\s+[\d,]+\s+bytes, about ([\d.]+)/.exec(hint)![1])).toBeCloseTo(jsonBytes / proofBytes, 1);
   expect(hint).toContain('capacity-model query heuristic, not a soundness bound');

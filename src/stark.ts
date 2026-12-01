@@ -814,8 +814,8 @@ export type ProofStats = {
   ldeSize: number;
   uniqueTracePointsOpened: number; // distinct trace leaves the verifier saw
   friOpenings: number; // FRI layer leaves opened across all queries
-  proofBytes: number;      // compact binary encoding: 32 bytes per field element / hash
-  proofJsonBytes: number;  // what JSON.stringify costs — transport, not proof size
+  proofWordEstimateBytes: number; // 32 bytes per counted number, bigint, or string leaf
+  proofJsonBytes: number; // UTF-8 bytes as serialized by JSON.stringify
   soundness: FriSoundnessLedger;
   fieldChallengeBits: number; // approximate log2(p), not end-to-end security
 };
@@ -977,20 +977,19 @@ export function proofStats(proof: StarkProof): ProofStats {
     ldeSize: proof.params.ldeSize,
     uniqueTracePointsOpened: traceIdx.size,
     friOpenings,
-    proofBytes: proofSizeBytes(proof),
-    proofJsonBytes: JSON.stringify(proof).length,
+    proofWordEstimateBytes: proofWordEstimateBytes(proof),
+    proofJsonBytes: proofJsonSizeBytes(proof),
     soundness,
     fieldChallengeBits: fieldChallengeBits(P),
   };
 }
 
-/**
- * Size of a proof in a compact binary encoding: every field element and every
- * Merkle path hash is 32 bytes. JSON.stringify(proof).length — what the page
- * used to print as "proof bytes" — measures decimal digit strings and hex path
- * text, several times a real serialization, in the section about proof size.
- */
-export function proofSizeBytes(proof: StarkProof): number {
+export function proofJsonSizeBytes(proof: StarkProof): number {
+  return new TextEncoder().encode(JSON.stringify(proof)).byteLength;
+}
+
+/** Estimate with one 32-byte word per scalar or string leaf, excluding public parameters. */
+export function proofWordEstimateBytes(proof: StarkProof): number {
   const WORD = 32;
   let words = 0;
   const countValue = (v: unknown): void => {
@@ -1004,7 +1003,7 @@ export function proofSizeBytes(proof: StarkProof): number {
       words += 1;
     }
   };
-  // params are public agreement, not transmitted proof material.
+  // The estimate excludes params, while the JSON serialization includes them.
   const { params: _params, ...material } = proof as unknown as Record<string, unknown>;
   countValue(material);
   return words * WORD;

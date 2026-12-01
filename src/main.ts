@@ -8,7 +8,8 @@ import {
   friDemo,
   friFromTrace,
   proofStats,
-  proofSizeBytes,
+  proofJsonSizeBytes,
+  proofWordEstimateBytes,
   zkOpeningExperiment,
   maskedOpeningSample,
   P,
@@ -356,9 +357,9 @@ function bindExhibit3(): void {
 // Exhibit 4 — proof size
 // --------------------------------------------------------------------------
 async function bindExhibit4(): Promise<void> {
-  const benchmarks = [
-    { system: 'Groth16 (SNARK)', computation: 'Any circuit', bytes: 128, verification: '~1 ms' },
-    { system: 'PLONK (SNARK)', computation: 'Any circuit', bytes: 400, verification: '~3 ms' },
+  const illustrations = [
+    { system: 'Groth16 (SNARK)', computation: 'Circuit proof (compressed example)', bytes: 128, verification: '~1 ms' },
+    { system: 'PLONK (SNARK)', computation: 'Circuit proof (example encoding)', bytes: 400, verification: '~3 ms' },
     { system: 'STARK (BLAKE3)', computation: 'Fibonacci, 1M steps', bytes: 45 * 1024, verification: '~10 ms' },
     { system: 'STARK (SHA-256)', computation: 'SHA-256 circuit', bytes: 100 * 1024, verification: '~20 ms' },
     { system: 'StarkNet-style', computation: 'Cairo VM execution', bytes: 175 * 1024, verification: '~50 ms' },
@@ -368,9 +369,9 @@ async function bindExhibit4(): Promise<void> {
   const table = $('size-table');
   if (table) {
     table.innerHTML = [
-      '<thead><tr><th>System</th><th>Computation</th><th>Proof size</th><th>Verify</th></tr></thead>',
+      '<thead><tr><th>System</th><th>Computation</th><th>Illustrative size</th><th>Illustrative verify time</th></tr></thead>',
       '<tbody>',
-      ...benchmarks.map(
+      ...illustrations.map(
         (b) => `<tr><td>${b.system}</td><td>${b.computation}</td><td>${b.bytes.toLocaleString()} bytes</td><td>${b.verification}</td></tr>`,
       ),
       '</tbody>',
@@ -379,10 +380,10 @@ async function bindExhibit4(): Promise<void> {
 
   const chart = $('size-chart');
   if (chart) {
-    const minLog = Math.log10(Math.min(...benchmarks.map((b) => b.bytes)));
-    const maxLog = Math.log10(Math.max(...benchmarks.map((b) => b.bytes)));
+    const minLog = Math.log10(Math.min(...illustrations.map((b) => b.bytes)));
+    const maxLog = Math.log10(Math.max(...illustrations.map((b) => b.bytes)));
     chart.innerHTML = '';
-    for (const b of benchmarks) {
+    for (const b of illustrations) {
       const scaled = ((Math.log10(b.bytes) - minLog) / (maxLog - minLog || 1)) * 100;
       const row = document.createElement('div');
       row.className = 'chart-row';
@@ -396,11 +397,11 @@ async function bindExhibit4(): Promise<void> {
 
   // Ground it: measure this demo's own toy proof.
   const { proof } = await prove(16);
-  const bytes = proofSizeBytes(proof);
-  const jsonBytes = JSON.stringify(proof).length;
+  const bytes = proofWordEstimateBytes(proof);
+  const jsonBytes = proofJsonSizeBytes(proof);
   setText(
     'size-measured',
-    `This page's own toy proof (N=16, blowup 8, ${proof.params.numQueries} queries) is about ${bytes.toLocaleString()} bytes in the compact binary model used below. Its JSON transport encoding is ${jsonBytes.toLocaleString()} bytes. Both are tiny because the parameters are tiny; neither establishes production security.`,
+    `This page's own toy proof (N=16, blowup 8, ${proof.params.numQueries} queries) has a 32-byte-word estimate of ${bytes.toLocaleString()} bytes. Its UTF-8 JSON serialization is ${jsonBytes.toLocaleString()} bytes. These toy parameters do not establish production security.`,
   );
 }
 
@@ -492,14 +493,12 @@ function bindExhibit5(): void {
       `out of an LDE of <strong>${s.ldeSize}</strong> (≈${pct}%), plus <strong>${s.friOpenings}</strong> FRI-layer points — ` +
       `and never reconstructed the length-${s.traceLength} computation.</p>` +
       `<div class="succinct-grid">` +
-      `<div class="sec-stat"><span class="sec-num">${s.proofBytes.toLocaleString()}</span><span class="sec-cap">proof bytes (binary)</span></div>` +
+      `<div class="sec-stat"><span class="sec-num">${s.proofWordEstimateBytes.toLocaleString()}</span><span class="sec-cap">32-byte-word estimate (bytes)</span></div>` +
       `<div class="sec-stat"><span class="sec-num">${s.uniqueTracePointsOpened + s.friOpenings}</span><span class="sec-cap">committed values seen</span></div>` +
       `<div class="sec-stat"><span class="sec-num">${s.soundness.capacityModel.queryBits.toFixed(0)}</span><span class="sec-cap">capacity-model query bits (heuristic)</span></div>` +
       `</div>` +
-      `<p class="hint">Proof size is counted as 32 bytes per field element and per Merkle-path hash. ` +
-      `<code>JSON.stringify(proof).length</code> — decimal digit strings and hex paths — is ` +
-      `${s.proofJsonBytes.toLocaleString()} bytes, about ${(s.proofJsonBytes / Math.max(1, s.proofBytes)).toFixed(1)}&times; that; ` +
-      `it measures the transport encoding, not the proof.</p>` +
+      `<p class="hint">The estimate assigns 32 bytes to each numeric or string value, including field elements, hashes, indices and labels. It excludes public parameters and encoding overhead. ` +
+      `The UTF-8 JSON serialization is ${s.proofJsonBytes.toLocaleString()} bytes, about ${(s.proofJsonBytes / Math.max(1, s.proofWordEstimateBytes)).toFixed(1)}&times; the estimate. That byte count includes public parameters and JSON formatting.</p>` +
       `<p class="hint">The 24-bit tile is exact arithmetic for the <em>capacity-model query heuristic</em>, not a soundness bound. ` +
       `At this rate and query count, the unique-radius query-only reference is ${s.soundness.uniqueRadiusQueryOnly.bits.toFixed(2)} bits and the Johnson-radius strict limiting query-only value is &lt;${s.soundness.johnsonLimitQueryOnly.bits.toFixed(2)} bits. ` +
       `The FRI IOP bound (ePrint 2025/1993) is <strong>NOT ESTABLISHED</strong>: this run does not establish δ or every fold MCA term. ` +
@@ -568,7 +567,7 @@ function bindExhibit5(): void {
       'e2e-status',
       tamper
         ? `Proof built for a TAMPERED trace (row ${Math.floor(n / 2)} altered). In this generated fixture the final-code membership check fails while the authenticated openings remain intact. Now verify.`
-        : `Proof generated for n=${n}${zk ? ' (zero-knowledge: trace masked)' : ''}. The proof is ${proofSizeBytes(proof).toLocaleString()} bytes in a compact binary encoding (32 B per field element or hash) and contains no full trace.`,
+        : `Proof generated for n=${n}${zk ? ' (zero-knowledge: trace masked)' : ''}. The 32-byte-word estimate is ${proofWordEstimateBytes(proof).toLocaleString()} bytes. The proof contains no full trace.`,
     );
   }
 

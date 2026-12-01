@@ -1,7 +1,7 @@
 // Crypto correctness self-test. Bundled by esbuild and run under Node.
 // Asserts: honest proofs verify; fixed tampered fixtures are rejected by the
 // implemented proof checks, not by recomputing the trace.
-import { prove, verify, airAnalysis, quotientAnalysis, friDemo, friFromTrace, zkOpeningExperiment, maskedOpeningSample } from '../src/stark';
+import { proofJsonSizeBytes, proofStats, proofWordEstimateBytes, prove, verify, airAnalysis, quotientAnalysis, friDemo, friFromTrace, zkOpeningExperiment, maskedOpeningSample } from '../src/stark';
 import { P, GENERATOR, rootOfUnity, pow, mul } from '../src/field';
 import { buildMerkle, openMerkle, verifyOpening } from '../src/merkle';
 import { buildFriSoundnessLedger, cappedUnionBound, errorBits, fieldChallengeBits } from '../src/soundness';
@@ -95,6 +95,16 @@ async function main() {
   for (const N of [8, 16]) {
     // Honest proof must verify.
     const { proof, diag } = await prove(N);
+    const json = JSON.stringify(proof);
+    const bytes = Buffer.byteLength(json, 'utf8');
+    check(`proof JSON has a multibyte label N=${N}`, bytes > json.length);
+    check(`proof JSON checks exact UTF-8 bytes N=${N}`, proofJsonSizeBytes(proof) === bytes && proofStats(proof).proofJsonBytes === bytes);
+    const { params: _params, ...material } = proof;
+    const countLeaves = (value: unknown): number =>
+      value !== null && typeof value === 'object'
+        ? Object.values(value).reduce((sum, child) => sum + countLeaves(child), 0)
+        : 1;
+    check(`proof estimate counts 32-byte words N=${N}`, proofWordEstimateBytes(proof) === 32 * countLeaves(material));
     check(`honest trace valid N=${N}`, diag.traceValid);
     check(`honest deg(CP) < N N=${N}`, diag.compositionDegree < N, `deg=${diag.compositionDegree}`);
     const res = await verify(proof);

@@ -2,7 +2,7 @@
 
 ## What It Is
 
-STARK Tower is an **honest, working** browser demonstration of zk-STARKs (Scalable Transparent ARguments of Knowledge; Ben-Sasson et al., 2018) — the post-quantum alternative to pairing-based SNARKs. STARKs require no trusted setup and scale quasi-linearly. Their commitments rely on hash security, FRI contributes information-theoretic proximity errors, and the non-interactive Fiat-Shamir/BCS step is analyzed in a random-oracle model; their post-quantum security is therefore conjectured, not proved. They express computation as an Arithmetic Intermediate Representation (AIR) of polynomial constraints and use FRI (Fast Reed–Solomon IOP) as a transparent low-degree test. The cost is larger proofs (~45–200 KB vs 128 bytes for Groth16).
+STARK Tower is an **honest, working** browser demonstration of zk-STARKs (Scalable Transparent ARguments of Knowledge; Ben-Sasson et al., 2018) — the post-quantum alternative to pairing-based SNARKs. STARKs require no trusted setup and scale quasi-linearly. Their commitments rely on hash security, FRI contributes information-theoretic proximity errors, and the non-interactive Fiat-Shamir/BCS step is analyzed in a random-oracle model; their post-quantum security is therefore conjectured, not proved. They express computation as an Arithmetic Intermediate Representation (AIR) of polynomial constraints and use FRI (Fast Reed–Solomon IOP) as a transparent low-degree test. Proof sizes depend on the system, parameters, workload and encoding.
 
 What makes this demo different from a hand-wave: **the verifier rejects the supplied tampered fixtures without re-running the computation.** It checks authenticated openings, composition consistency, membership in the final degree-`<1` code and sampled FRI fold relations. Tampering one trace cell makes the generated constraint quotient fail polynomial division; for the transcript-derived challenges in this run, its eight final evaluations do not agree and verification rejects. A dedicated **quotient exhibit** makes that causal path visible with exact field arithmetic. This is empirical evidence for the generated fixtures, not a universal soundness experiment.
 
@@ -13,26 +13,23 @@ What makes this demo different from a hand-wave: **the verifier rejects the supp
 - ✅ For large-scale computations where STARK proving time beats SNARKs
 - ✅ When proving general RISC-V or VM execution (Risc Zero, Miden VM)
 - ✅ Off-chain integrity proofs where proof size is not a constraint
-- ❌ On-chain verification under tight gas limits — STARK verification is far more expensive than Groth16 (~50 ms vs ~1 ms)
-- ❌ When proof size is critical — 45–200 KB vs 128 bytes for Groth16
-- ❌ For small circuits where SNARK setup cost is acceptable — Groth16 is faster and smaller
+- Compare proof sizes and verification costs for the same workload, security target, implementation and encoding. For an on-chain deployment, measure verifier gas on the intended chain separately.
 - ❌ As a production proving system — this is a toy-parameter teaching demo with short traces and Lagrange interpolation instead of an NTT; it does not establish a numeric end-to-end soundness bound
 
 ## Live Demo
 
 **[systemslibrarian.github.io/crypto-lab-stark-tower](https://systemslibrarian.github.io/crypto-lab-stark-tower/)**
 
-The demo presents an orientation comparing STARKs and SNARKs; an interactive AIR exhibit with a single-column Fibonacci trace where tampering a row makes a residual nonzero; a **quotient exhibit** that divides `C(x)` by `Z(x)` on that same trace; a FRI exhibit with even/odd coset folding and per-layer SHA-256 Merkle roots; a proof-size benchmark with a query-model/error ledger; a full prove-and-verify exhibit with independently visible checks; a zero-knowledge masking mode; and a production survey. Generate an honest proof, inspect all eight final evaluations, verify it, then build the fixed tampered fixture and observe its actual rejection without a trace recomputation.
+The demo presents an orientation comparing STARKs and SNARKs; an interactive AIR exhibit with a single-column Fibonacci trace where tampering a row makes a residual nonzero; a **quotient exhibit** that divides `C(x)` by `Z(x)` on that same trace; a FRI exhibit with even/odd coset folding and per-layer SHA-256 Merkle roots; an illustrative proof-size comparison with a query-model/error ledger; a full prove-and-verify exhibit with independently visible checks; a zero-knowledge masking mode; and a production survey. Generate an honest proof, inspect all eight final evaluations, verify it, then build the fixed tampered fixture and observe its actual rejection without a trace recomputation.
 
 Any length-n trace can be interpolated by a polynomial of degree below n. The Fibonacci transition and boundary constraints distinguish valid traces. In the masking exhibit, an exact match with the unmasked value is a possible draw (probability 1/p at the displayed off-domain point). Its counter and the histogram describe this sample.
 
 ## What Can Go Wrong
 
-- **Large proofs** — STARK proofs run ~45–200 KB versus 128 bytes for Groth16, a real cost wherever bandwidth or storage is tight.
-- **Expensive on-chain verification** — STARK verification is far costlier than Groth16 (~50 ms vs ~1 ms), so tight gas budgets can make it impractical.
+- **Comparing costs** — the table’s sizes and verification times are illustrative. A Groth16 proof contains three group elements, with byte counts determined by the curve and encoding. RISC Zero distinguishes [several receipt formats](https://dev.risczero.com/proof-system/), so a receipt type is part of any meaningful size comparison.
 - **Query arithmetic is not protocol soundness** — at rate `ρ=1/8` and eight queries, `−log₂(ρ⁸)=24` is exact arithmetic for a capacity-level sampling model. It is displayed as a **heuristic query term**, never as FRI or STARK security. The unique-decoding-radius query-only reference is about 6.64 bits only when both the actual distance and `θ` reach `(1−ρ)/2`. If the actual distance is at least the Johnson radius and `θ` approaches `1−√ρ` from below, the query-only value approaches 12 bits as a strict limit. Neither includes fold-round MCA errors or surrounding protocol terms.
 - **The complete bounds are not established here** — applying the Garreta–Mohnblatt–Wagner FRI soundness theorem ([ePrint 2025/1993](https://eprint.iacr.org/2025/1993)) requires the actual initial-word distance `δ`, a tradeoff `θ`, and every fold's MCA error. An end-to-end non-interactive STARK analysis must additionally justify AIR/composition algebraic errors, Merkle/hash binding and Fiat-Shamir/BCS loss. The executable ledger leaves both results `NOT ESTABLISHED` rather than treating missing terms as zero.
-- **Field choice matters** — FRI needs a field with high 2-adicity (here `3·2³⁰+1`); a field like `2³¹−1` with 2-adicity 1 cannot support honest power-of-two evaluation domains or real folding.
+- **Field choice matters** — this exhibit’s multiplicative-domain FRI uses a large power-of-two subgroup of the base field. Circle STARKs use a different domain construction.
 - **Toy simplifications** — short traces and Lagrange interpolation (instead of NTT) keep the demo legible but are not how a production STARK scales; the ZK property here is shown empirically, not via a full simulator proof.
 
 ## Real-World Usage
@@ -63,7 +60,7 @@ npm run dev
 
 ## Why the STARK-101 Field
 
-Arithmetic is over `p = 3·2^30 + 1 = 3221225473`, the field from StarkWare's STARK-101 tutorial. This is deliberate: a Mersenne prime like `2^31 − 1` has 2-adicity 1 (no power-of-two subgroup), so you *cannot* build honest NTT-style evaluation domains or real FRI folding in it. `3·2^30 + 1` has `2^30 | (p − 1)`, giving the 2-adic structure a faithful STARK needs.
+Arithmetic is over `p = 3·2^30 + 1 = 3221225473`, the field from StarkWare’s STARK-101 tutorial. Its multiplicative group has a subgroup of order `2^30`, supplying the large power-of-two domains used by this implementation. For the Mersenne prime `2^31 − 1`, the base-field multiplicative group has 2-adicity 1 and its largest power-of-two subgroup has order 2. [Circle STARKs](https://starkware.co/blog/circle-starks/) use a circle group over M31 to obtain larger domains.
 
 ## The Exhibits
 
@@ -71,7 +68,7 @@ Arithmetic is over `p = 3·2^30 + 1 = 3221225473`, the field from StarkWare's ST
 2. **AIR** — interactive single-column Fibonacci trace; check constraints; tamper a row and watch a residual become nonzero.
 2·5. **Quotient (the missing middle step)** — takes the same trace, forms the constraint polynomial `C(x) = f(w²x) − f(wx) − f(x)`, and divides it by the vanishing polynomial `Z(x)` with exact field arithmetic. Honest ⇒ zero remainder and a low-degree quotient `Q`; the fixed tampered fixture ⇒ nonzero remainder and `Q`'s degree explodes toward the domain size. This is the interactive converter from "constraint violated" to "not low degree"; Exhibit 3 then computes that fixture's actual FRI outcome.
 3. **FRI** — real even/odd coset folding (`f(x), f(−x) → f′(x²)`) with SHA-256 Merkle roots per layer, plus an **SVG visualization** of the domain halving. The final code has degree below one and eight evaluations; agreement of all eight is one acceptance condition. The fixed honest and tampered fixtures show their actual outcomes without generalizing one run into a probability claim.
-4. **Proof size and query models** — benchmark table, the demo's own toy proof size measured live, and an interactive ledger. It classifies capacity arithmetic as heuristic, unique-radius and Johnson values as conditional query-only references, and leaves incomplete FRI/end-to-end bounds not established. Its separate byte estimate counts only FRI authentication hashes along the actual shrinking paths.
+4. **Proof size and query models** — illustrative comparison table, the demo’s measured UTF-8 JSON size, a 32-byte-word estimate, and an interactive ledger. It classifies capacity arithmetic as heuristic, unique-radius and Johnson values as conditional query-only references, and leaves incomplete FRI/end-to-end bounds not established. Its separate byte estimate counts only FRI authentication hashes along the actual shrinking paths.
 5. **Prove & verify** — the implemented toy protocol end to end. Generate a proof, inspect a query's decommitment and all verifier checks, then **Corrupt trace** and observe this generated fixture fail final-code membership without trace recomputation. Includes a **zero-knowledge mode** toggle and masking experiments. A disclosure panel states what a production STARK still adds.
 6. **In production** — StarkNet, StarkEx, Risc Zero, Miden (formerly Polygon Miden).
 
@@ -91,6 +88,8 @@ Arithmetic is over `p = 3·2^30 + 1 = 3221225473`, the field from StarkWare's ST
 - **Simplified for clarity (clearly labeled in-app):** toy parameters (short traces, blowup 8, 8 queries), Lagrange interpolation instead of NTT, and no claimed numeric FRI or end-to-end soundness bound. The ZK property is shown empirically, not via a full-transcript simulator proof.
 
 ## Soundness Sources and Limits
+
+- [Ben-Sasson et al., ITCS 2020](https://doi.org/10.4230/LIPIcs.ITCS.2020.5), Sections 4 and 5, distinguish DEEP-FRI proximity testing from DEEP-ALI trace/composition consistency. The browser illustrates ordinary FRI folding.
 
 - **Christos Skatharoudis (2026):** *SoK: Hash-Based Polynomial Commitments and Low-Degree Tests: From FRI to Basefold, STIR, and WHIR*, [ePrint 2026/1367](https://eprint.iacr.org/2026/1367), current 27-page ePrint version retrieved 2026-10-25. Sections 2.1–2.5 define rate, distance and decoding radii; Sections 4.1–4.3 cover FRI, DEEP-FRI and proximity gaps; Sections 5.4–5.5 distinguish conjectures, IOP soundness and non-interactive security; Section 7 records remaining small-field questions.
 - **Giacomo Fenzi and Antonio Sanso (2025):** *Small-field hash-based SNARGs are less sound than conjectured*, [ePrint 2025/2197](https://eprint.iacr.org/2025/2197), revision 2 dated 2026-04-09. Sections 3–4 explain the list-size-dependent attack. Its concrete example uses a sextic extension over a 31-bit base field, rate 1/2 and much larger parameters. This lab uses one prime field directly at rate 1/8, so the paper is context for cautious labels—not a demonstrated attack on this implementation.

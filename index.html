@@ -186,7 +186,7 @@
                 <tr><td>Trusted setup</td><td>None — transparent, public randomness from transcript hashing</td><td>Required (per-circuit or universal ceremony)</td></tr>
                 <tr><td>Security basis</td><td>Hash commitments + FRI proximity bounds + Fiat-Shamir/BCS random-oracle analysis</td><td>Pairings / discrete log (elliptic curves)</td></tr>
                 <tr><td>Post-quantum</td><td>Conjectured secure</td><td>Broken by Shor's algorithm</td></tr>
-                <tr><td>Proof size</td><td>Large (~45–200 KB)</td><td>Tiny (Groth16 ~128 bytes)</td></tr>
+                <tr><td>Proof size</td><td>Depends on parameters, workload and encoding</td><td>Groth16 has three group elements. Encoded bytes depend on the curve and encoding.</td></tr>
                 <tr><td>Prover scaling</td><td>Quasi-linear in computation size</td><td>Quasi-linear, larger constants</td></tr>
                 <tr><td>Core stack</td><td>AIR constraints + FRI + hash commitments</td><td>R1CS/Plonkish + polynomial commitments + pairings</td></tr>
               </tbody>
@@ -354,13 +354,14 @@
         <div class="ex-row"><span class="ex-num">EXHIBIT 04</span><span class="badge badge-real">Proof Size Tradeoff</span></div>
         <h2 class="ex-title" id="ex4-title">The Cost: Proof Size</h2>
         <div class="table-wrap panel" tabindex="0">
-          <div class="ph">Representative benchmarks</div>
+          <div class="ph">Illustrative comparison values</div>
           <div class="pb">
-            <table class="commit-table" id="size-table" aria-label="Proof size benchmarks across ZK systems"></table>
+            <p class="hint">These example sizes and times are illustrative. Meaningful comparisons need a common workload, security target, implementation, encoding and hardware. Verification time in milliseconds is distinct from on-chain gas, which depends on the verifier and chain.</p>
+            <table class="commit-table" id="size-table" aria-label="Illustrative proof sizes across ZK systems"></table>
           </div>
         </div>
         <div class="panel">
-          <div class="ph">Log-scale proof size (bytes)</div>
+          <div class="ph">Illustrative proof sizes on a log scale (bytes)</div>
           <div class="pb" id="size-chart"></div>
         </div>
         <div class="vl"><strong>Measured here:</strong> <span id="size-measured">…</span></div>
@@ -487,7 +488,7 @@
             <p><strong>Already implemented here:</strong> per-constraint <em>degree adjustment</em> (<code>αᵢ + βᵢ·x^(D−dᵢ)</code>, so a cheater cannot hide a high-degree term in a low-degree slot) and optional <em>zero-knowledge masking</em> of the trace polynomial (demonstrated just above).</p>
             <p><strong>Real security accounting.</strong> Production systems commonly target around 100 bits, but a larger blowup and more queries do not by themselves prove that target. A complete analysis accounts for proximity and every fold error, AIR/composition terms, commitment assumptions and the non-interactive transform. Production implementations also use longer traces (2¹⁰–2²⁴ rows) and NTTs instead of the O(n²) Lagrange interpolation used here.</p>
             <p><strong>A full zero-knowledge proof.</strong> We sample two opening distributions for comparison. A production claim also exhibits a simulator that reproduces entire transcripts — commitments, paths, and FRI layers — without the witness, and masks the composition and FRI layers too.</p>
-            <p><strong>DEEP / out-of-domain sampling.</strong> Stronger soundness samples the composition at a random point outside the evaluation domain, tightening the proximity gap. The core idea — commit, then prove low degree — is identical.</p>
+            <p><strong>DEEP-ALI and DEEP-FRI.</strong> DEEP-ALI uses an out-of-domain point to check consistency between the trace and constraint composition. DEEP-FRI applies out-of-domain sampling in the Reed–Solomon proximity test. The <a href="https://doi.org/10.4230/LIPIcs.ITCS.2020.5">ITCS 2020 paper</a> analyzes them separately in Sections 4 and 5 under stated code, field and degree assumptions. This demo uses ordinary FRI folds and does not implement either DEEP variant.</p>
           </div>
         </details>
         <div class="vl"><strong>Why this matters:</strong> this toy shows a verifier checking a committed computation without reconstructing the trace. Its work is sublinear and grows polylogarithmically with the evaluation domain through the fold count and Merkle paths; it is not independent of computation length. The displayed tampered fixture is rejected, while its general rejection probability remains unclaimed.</div>

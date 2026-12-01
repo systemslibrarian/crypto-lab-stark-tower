@@ -82,7 +82,7 @@ document.getElementById('fri-tamper').dispatchEvent(new dom.window.Event('change
 check('FRI abstract fixed high-degree fixture fails final-code membership', await waitFor('fri-verdict', 'FINAL-CODE MEMBERSHIP FAILED'));
 
 // Exhibit 4: measured proof size + security calculator.
-check('proof size measured', await waitFor('size-measured', 'compact binary model'));
+check('proof size measured', await waitFor('size-measured', 'UTF-8 JSON serialization'));
 const bitsBefore = text('sec-bits');
 const qEl = document.getElementById('sec-queries');
 qEl.value = '70';
@@ -96,7 +96,7 @@ check('soundness ledger leaves complete bounds unclaimed', text('sec-ledger-body
 
 // Exhibit 5: honest prove + verify => accepted.
 document.getElementById('e2e-prove').click();
-check('e2e proof generated', await waitFor('e2e-status', 'compact binary encoding'));
+check('e2e proof generated', await waitFor('e2e-status', '32-byte-word estimate'));
 check('e2e succinctness rendered', await waitFor('e2e-succinct', 'distinct trace points'));
 check('e2e query inspector rendered', text('e2e-inspector').includes('Query #0'));
 document.getElementById('e2e-verify').click();
