@@ -686,7 +686,16 @@ function bindZk(): void {
   void run();
 }
 
+function bindCurveNotice(): void {
+  $('dismiss-curve-status')?.addEventListener('click', () => {
+    const notice = $('curve-status-2026-12');
+    if (notice) notice.hidden = true;
+    $('ex1-title')?.focus({ preventScroll: true });
+  });
+}
+
 function init(): void {
+  bindCurveNotice();
   bindExhibit2();
   bindQuotient();
   bindExhibit3();

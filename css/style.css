@@ -573,3 +573,14 @@ html[data-theme='light'] .zk-true { color: #0a6e49; }
   .hero-actions .resource-link { width: 100%; text-align: center; }
   .ex-title { font-size: 22px; }
 }
+
+/* The shared dated notice is page copy, independent of proof generation. */
+.curve-status, .curve-reading { overflow-wrap: anywhere; }
+.curve-status[hidden] { display: none !important; }
+.curve-status-heading { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.curve-status-heading button { white-space: normal; text-align: left; }
+.curve-status h3, .curve-status p, .curve-status ul, .curve-reading ul { margin-top: 1rem; }
+.curve-status ul, .curve-reading ul { padding-left: 1.3rem; }
+.curve-status li + li, .curve-reading li + li { margin-top: .85rem; }
+.curve-comparison-note { margin-top: 1rem; }
+#ex1-title:focus-visible { outline: 2px solid var(--acc2); outline-offset: 4px; }
