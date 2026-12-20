@@ -200,7 +200,7 @@
               <tbody>
                 <tr><td>Trusted setup</td><td>None — transparent, public randomness from transcript hashing</td><td>Required (per-circuit or universal ceremony)</td></tr>
                 <tr><td>Security basis</td><td>Hash commitments + FRI proximity bounds + Fiat-Shamir/BCS random-oracle analysis</td><td>Pairings / discrete log (elliptic curves)</td></tr>
-                <tr><td>Post-quantum</td><td>Conjectured secure</td><td>Vulnerable to <a href="https://arxiv.org/abs/quant-ph/9508027">Shor’s algorithm</a> on a sufficiently capable quantum computer. Quantum computers exist today, but this risk requires a much larger, fault-tolerant machine.</td></tr>
+                <tr><td>Post-quantum</td><td>Conjectured secure</td><td>Vulnerable to <a href="https://arxiv.org/abs/quant-ph/9508027">Shor’s algorithm</a> on a sufficiently capable quantum computer. Quantum computers exist today. Fault tolerance controls errors. Q-Day also requires the scale and speed to break real public-key systems.</td></tr>
                 <tr><td>Proof size</td><td>Depends on parameters, workload and encoding</td><td>Groth16 has three group elements. Encoded bytes depend on the curve and encoding.</td></tr>
                 <tr><td>Prover scaling</td><td>Quasi-linear in computation size</td><td>Quasi-linear, larger constants</td></tr>
                 <tr><td>Core stack</td><td>AIR constraints + FRI + hash commitments</td><td>R1CS/Plonkish + polynomial commitments + pairings</td></tr>
