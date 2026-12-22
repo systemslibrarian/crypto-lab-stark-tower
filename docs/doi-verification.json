@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T14:47:24.284394+00:00",
+  "checkedUtc": "2026-12-22T03:33:50.727838+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -17,6 +17,154 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.180-4",
       "note": null
+    },
+    {
+      "doi": "10.4230/LIPIcs.ICALP.2018.14",
+      "title": "Fast Reed-Solomon Interactive Oracle Proofs of Proximity",
+      "authors": [
+        "Eli Ben-Sasson",
+        "Iddo Bentov",
+        "Yinon Horesh",
+        "Michael Riabzev"
+      ],
+      "editors": [],
+      "year": 2018,
+      "publisher": "Schloss Dagstuhl – Leibniz-Zentrum für Informatik",
+      "citation": "Eli Ben-Sasson, Iddo Bentov, Yinon Horesh, Michael Riabzev. Fast Reed-Solomon Interactive Oracle Proofs of Proximity. ICALP 2018, LIPIcs 107, Article 14, 2018.",
+      "officialSource": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ICALP.2018.14",
+      "catalogId": null,
+      "checkedUtc": "2026-12-22T03:33:50.722868+00:00",
+      "dataciteDoi": "10.4230/lipics.icalp.2018.14",
+      "metadataProvider": "DataCite",
+      "dataciteSource": "https://api.datacite.org/dois/10.4230/lipics.icalp.2018.14",
+      "editionNote": "Published 2018 FRI construction, metadata verified through DataCite and Dagstuhl. Current Master Catalog identity remains unresolved; no catalog ID inferred and this source is not counted among the four catalog-selected DOI works.",
+      "catalogIdentityStatus": "Current Master Catalog identity unresolved; no catalog identifier inferred."
+    },
+    {
+      "doi": "10.4230/LIPIcs.ITCS.2020.5",
+      "title": "DEEP-FRI: Sampling Outside the Box Improves Soundness",
+      "authors": [
+        "Eli Ben-Sasson",
+        "Lior Goldberg",
+        "Swastik Kopparty",
+        "Shubhangi Saraf"
+      ],
+      "editors": [],
+      "year": 2020,
+      "publisher": "Schloss Dagstuhl – Leibniz-Zentrum für Informatik",
+      "citation": "Eli Ben-Sasson, Lior Goldberg, Swastik Kopparty, Shubhangi Saraf. DEEP-FRI: Sampling Outside the Box Improves Soundness. ITCS 2020, LIPIcs 151, Article 5, 2020.",
+      "officialSource": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2020.5",
+      "catalogId": "EP2019-0336",
+      "checkedUtc": "2026-12-22T03:33:50.723863+00:00",
+      "dataciteDoi": "10.4230/lipics.itcs.2020.5",
+      "metadataProvider": "DataCite",
+      "dataciteSource": "https://api.datacite.org/dois/10.4230/lipics.itcs.2020.5",
+      "editionNote": "Published ITCS proceedings article is from 2020; catalog year 2019 follows the earlier preprint. Registered metadata verified through DataCite; Crossref returns no record.",
+      "catalogRowAtCheck": 26115,
+      "catalogIdentityStatus": "Catalog title and DOI match DEEP-FRI; catalog year 2019 identifies the preprint, while the cited ITCS proceedings article was published in 2020. No preprint/article byte-equivalence claim."
+    },
+    {
+      "doi": "10.1007/3-540-48184-2_32",
+      "title": "A Digital Signature Based on a Conventional Encryption Function",
+      "authors": [
+        "Ralph C. Merkle"
+      ],
+      "editors": [],
+      "year": 1988,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Ralph C. Merkle. A Digital Signature Based on a Conventional Encryption Function. Advances in Cryptology — CRYPTO ’87, LNCS 293, pp. 369–378, 1988.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-48184-2_32",
+      "catalogId": "CL10143",
+      "checkedUtc": "2026-12-22T03:33:50.725381+00:00",
+      "crossrefDoi": "10.1007/3-540-48184-2_32",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-48184-2_32",
+      "editionNote": "CRYPTO 1987 proceedings published in 1988; the event and publication years are distinct.",
+      "catalogRowAtCheck": 28415,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. The reading uses the 1988 proceedings publication of the CRYPTO 1987 contribution."
+    },
+    {
+      "doi": "10.1007/3-540-47721-7_12",
+      "title": "How To Prove Yourself: Practical Solutions to Identification and Signature Problems",
+      "authors": [
+        "Amos Fiat",
+        "Adi Shamir"
+      ],
+      "editors": [],
+      "year": 1987,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 186–194, 1987.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-47721-7_12",
+      "catalogId": "CL14559",
+      "checkedUtc": "2026-12-22T03:33:50.727781+00:00",
+      "crossrefDoi": "10.1007/3-540-47721-7_12",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-47721-7_12",
+      "primaryMetadataSource": "https://link.springer.com/chapter/10.1007/3-540-47721-7_12",
+      "editionNote": "CRYPTO 1986 proceedings published in 1987. Crossref omits the year; the year follows the publisher citation, not the later online archive date.",
+      "catalogRowAtCheck": 38627,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only."
+    }
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T03:33:50.727833+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.6028/NIST.FIPS.180-4",
+        "catalogId": "CL18621",
+        "catalogRowAtCheck": 43654,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "The defining SHA-256 and SHA-512 function specification for the hash component."
+      },
+      {
+        "doi": "10.4230/LIPIcs.ITCS.2020.5",
+        "catalogId": "EP2019-0336",
+        "catalogRowAtCheck": 26115,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Catalog title and DOI match DEEP-FRI; catalog year 2019 identifies the preprint, while the cited ITCS proceedings article was published in 2020. No preprint/article byte-equivalence claim.",
+        "selectionReason": "DEEP-FRI is the primary follow-on reading for the FRI proximity-test design. It is an extension reading; the browser’s stated FRI teaching model does not implement the complete DEEP-FRI protocol."
+      },
+      {
+        "doi": "10.1007/3-540-48184-2_32",
+        "catalogId": "CL10143",
+        "catalogRowAtCheck": 28415,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. The reading uses the 1988 proceedings publication of the CRYPTO 1987 contribution.",
+        "selectionReason": "Merkle’s original hash-tree construction supplies the commitment and authentication-path layer used for queried trace and FRI values. It is distinct from the polynomial proximity test."
+      },
+      {
+        "doi": "10.1007/3-540-47721-7_12",
+        "catalogId": "CL14559",
+        "catalogRowAtCheck": 38627,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only.",
+        "selectionReason": "The original Fiat–Shamir approach supplies the historical challenge-from-hash background. The complete STARK transcript and modern non-interactive proof analysis require their own encodings and arguments; this reference does not certify the toy composition."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four relevant catalog DOI readings for accumulators, pairing-based signature constructions and STARK commitment/proof components. Original constructions and security-proof sources selected for named layers. Follow-on or comparison protocols are explicit; no cryptanalytic research, hardness assessment or new scientific acceptance credit.",
+  "otherReferences": [
+    {
+      "label": "Transparent proof construction",
+      "citation": "Eli Ben-Sasson, Iddo Bentov, Yinon Horesh, Michael Riabzev. Scalable, transparent, and post-quantum secure computational integrity. Cryptology ePrint Archive, Report 2018/046, 2018.",
+      "doi": null,
+      "catalogId": "EP2018-0046",
+      "checkedUtc": "2026-12-21",
+      "officialSource": "https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf",
+      "linkLabel": "Author-hosted report",
+      "noDoiReason": "No DOI has been verified for the cited ePrint report. The author-hosted copy’s title page is dated 6 March 2018; no file-equivalence claim with later archive revisions is made.",
+      "note": "Original STARK construction report for the overall proof-system context; the separate FRI and hash-tree references address individual layers.",
+      "title": "Scalable, transparent, and post-quantum secure computational integrity",
+      "authors": [
+        "Eli Ben-Sasson",
+        "Iddo Bentov",
+        "Yinon Horesh",
+        "Michael Riabzev"
+      ],
+      "year": 2018,
+      "identifier": "ePrint 2018/046",
+      "version": "Author-hosted copy dated 2018-03-06",
+      "metadataProvenance": "Previously checked author-hosted report metadata retained from the ZK Arena DOI audit; original checked date and stated report version preserved."
     }
   ]
 }

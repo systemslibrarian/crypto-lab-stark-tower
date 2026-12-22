@@ -6,5 +6,48 @@
     "catalogId": "CL18621",
     "checkedUtc": "2026-12-21",
     "note": "The defining SHA-256 and SHA-512 function specification for the hash component."
+  },
+  {
+    "label": "Original FRI low-degree test",
+    "citation": "Eli Ben-Sasson, Iddo Bentov, Yinon Horesh, Michael Riabzev. Fast Reed-Solomon Interactive Oracle Proofs of Proximity. ICALP 2018, LIPIcs 107, Article 14, 2018.",
+    "doi": "10.4230/LIPIcs.ICALP.2018.14",
+    "catalogId": null,
+    "checkedUtc": "2026-12-22",
+    "note": "The original FRI construction supplies the low-degree proximity-test background used by the proof lesson. The lab’s finite parameters and particular transcript are separately scoped."
+  },
+  {
+    "label": "DEEP-FRI follow-on proof construction",
+    "citation": "Eli Ben-Sasson, Lior Goldberg, Swastik Kopparty, Shubhangi Saraf. DEEP-FRI: Sampling Outside the Box Improves Soundness. ITCS 2020, LIPIcs 151, Article 5, 2020.",
+    "doi": "10.4230/LIPIcs.ITCS.2020.5",
+    "catalogId": "EP2019-0336",
+    "checkedUtc": "2026-12-22",
+    "note": "DEEP-FRI is the primary follow-on reading for the FRI proximity-test design. It is an extension reading; the browser’s stated FRI teaching model does not implement the complete DEEP-FRI protocol."
+  },
+  {
+    "label": "Merkle hash-tree foundation",
+    "citation": "Ralph C. Merkle. A Digital Signature Based on a Conventional Encryption Function. Advances in Cryptology — CRYPTO ’87, LNCS 293, pp. 369–378, 1988.",
+    "doi": "10.1007/3-540-48184-2_32",
+    "catalogId": "CL10143",
+    "checkedUtc": "2026-12-22",
+    "note": "Merkle’s original hash-tree construction supplies the commitment and authentication-path layer used for queried trace and FRI values. It is distinct from the polynomial proximity test."
+  },
+  {
+    "label": "Original Fiat–Shamir approach",
+    "citation": "Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 186–194, 1987.",
+    "doi": "10.1007/3-540-47721-7_12",
+    "catalogId": "CL14559",
+    "checkedUtc": "2026-12-22",
+    "note": "The original Fiat–Shamir approach supplies the historical challenge-from-hash background. The complete STARK transcript and modern non-interactive proof analysis require their own encodings and arguments; this reference does not certify the toy composition."
+  },
+  {
+    "label": "Transparent proof construction",
+    "citation": "Eli Ben-Sasson, Iddo Bentov, Yinon Horesh, Michael Riabzev. Scalable, transparent, and post-quantum secure computational integrity. Cryptology ePrint Archive, Report 2018/046, 2018.",
+    "doi": null,
+    "catalogId": "EP2018-0046",
+    "checkedUtc": "2026-12-21",
+    "officialSource": "https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf",
+    "linkLabel": "Author-hosted report",
+    "noDoiReason": "No DOI has been verified for the cited ePrint report. The author-hosted copy’s title page is dated 6 March 2018; no file-equivalence claim with later archive revisions is made.",
+    "note": "Original STARK construction report for the overall proof-system context; the separate FRI and hash-tree references address individual layers."
   }
 ]
