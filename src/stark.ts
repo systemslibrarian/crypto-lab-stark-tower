@@ -120,7 +120,7 @@ function traceSatisfiesAir(t: bigint[]): boolean {
   return true;
 }
 
-async function challenge(transcript: string): Promise<bigint> {
+export async function challenge(transcript: string): Promise<bigint> {
   const h = await sha256Hex(transcript);
   const v = BigInt('0x' + h.slice(0, 16));
   return v % P === 0n ? 1n : v % P;
@@ -128,7 +128,7 @@ async function challenge(transcript: string): Promise<bigint> {
 
 // FRI fold of one pair: low = g(x), high = g(-x); returns the next-layer value
 // g_next(x^2) = (g(x)+g(-x))/2 + beta * (g(x)-g(-x))/(2x).
-function friFold(low: bigint, high: bigint, beta: bigint, x: bigint): bigint {
+export function friFold(low: bigint, high: bigint, beta: bigint, x: bigint): bigint {
   const even = div(add(low, high), 2n);
   const odd = div(sub(low, high), mul(2n, x));
   return add(even, mul(beta, odd));
@@ -157,7 +157,7 @@ function transitionVanish(x: bigint, n: number, w: bigint): bigint {
 // The lift exponents (x¹ for the boundaries, x^{N-2} for the transition) depend
 // only on the component degrees, so the SAME formula serves both the standard
 // and the zero-knowledge (masked, higher-degree) prover.
-function compositionValue(
+export function compositionValue(
   fx: bigint,
   fwx: bigint,
   fw2x: bigint,

@@ -10,3 +10,4 @@ scripts/*_bundle.mjs
 /playwright-report/
 /.pw-browsers/
 chat.md
+__pycache__/

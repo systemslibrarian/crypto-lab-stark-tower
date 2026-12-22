@@ -263,7 +263,11 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // Seed the OPPOSITE of the theme this page pins, so the assertion below is a
   // real test of the pin rather than of the seed.
   await page.addInitScript(
-    (t) => localStorage.setItem('theme', t === 'dark' ? 'light' : 'dark'),
+    (t) => {
+      // The Challenge runs Python in a sandboxed frame, where localStorage throws. Seed the top page only.
+      if (window.top !== window) return;
+      localStorage.setItem('theme', t === 'dark' ? 'light' : 'dark');
+    },
     theme
   );
   /* Not page.goto: a suite that navigates and starts asserting cannot
@@ -337,6 +341,9 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   await expect(page.locator('#zk-one-viz .zk-one-row')).toHaveCount(1);
   await expect(page.locator('#zk-viz .zk-hist')).toBeVisible({ timeout: 60_000 });
   await expect(page.locator('#zk-stats .sec-stat')).toHaveCount(4);
+
+  // The Challenge panel mounts once the exhibits above have drawn themselves.
+  await expect(page.locator('#challenge h2').first()).toHaveText('Challenge', { timeout: 60_000 });
 
   // The single disclosure ships SHUT, which is a real state and the one the old
   // gate never scanned.
@@ -982,6 +989,18 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(term.locator('.term-def')).toBeVisible();
   await scanAt('an inline term definition open on keyboard focus');
   await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur?.());
+
+  // ── The Challenge: every folded part open, once with a finished batch and once stopped ──
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('Challenge result');
+  await page.locator('#student-code').fill('def forge(oracle) -> list:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge error');
 
   // Every region this repo makes focusable must show that it is focused.
   await expectFocusVisibleIndicator(page, '.table-wrap, pre.log');

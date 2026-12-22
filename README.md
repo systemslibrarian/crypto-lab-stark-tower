@@ -4,6 +4,8 @@
 
 STARK Tower is an **honest, working** browser demonstration of zk-STARKs (Scalable Transparent ARguments of Knowledge; Ben-Sasson et al., 2018) — the post-quantum alternative to pairing-based SNARKs. STARKs require no trusted setup and scale quasi-linearly. Their commitments rely on hash security, FRI contributes information-theoretic proximity errors, and the non-interactive Fiat-Shamir/BCS step is analyzed in a random-oracle model; their post-quantum security is therefore conjectured, not proved. They express computation as an Arithmetic Intermediate Representation (AIR) of polynomial constraints and use FRI (Fast Reed–Solomon IOP) as a transparent low-degree test. Proof sizes depend on the system, parameters, workload and encoding.
 
+A **Challenge** at the end of the page lets students write the cheating prover themselves in Python: make the toy verifier accept a trace that breaks the AIR, first when the verifier names its positions too early, then when it draws them after the answer, and measure how often that works for 1 to 8 checked positions.
+
 What makes this demo different from a hand-wave: **the verifier rejects the supplied tampered fixtures without re-running the computation.** It checks authenticated openings, composition consistency, membership in the final degree-`<1` code and sampled FRI fold relations. Tampering one trace cell makes the generated constraint quotient fail polynomial division; for the transcript-derived challenges in this run, its eight final evaluations do not agree and verification rejects. A dedicated **quotient exhibit** makes that causal path visible with exact field arithmetic. This is empirical evidence for the generated fixtures, not a universal soundness experiment.
 
 ## Curve status · Dec 2026
@@ -111,6 +113,7 @@ Arithmetic is over `p = 3·2^30 + 1 = 3221225473`, the field from StarkWare’s 
 4. **Proof size and query models** — illustrative comparison table, the demo’s measured UTF-8 JSON size, a 32-byte-word estimate, and an interactive ledger. It classifies capacity arithmetic as heuristic, unique-radius and Johnson values as conditional query-only references, and leaves incomplete FRI/end-to-end bounds not established. Its separate byte estimate counts only FRI authentication hashes along the actual shrinking paths.
 5. **Prove & verify** — the implemented toy protocol end to end. Generate a proof, inspect a query's decommitment and all verifier checks, then **Corrupt trace** and observe this generated fixture fail final-code membership without trace recomputation. Includes a **zero-knowledge mode** toggle and masking experiments. A disclosure panel states what a production STARK still adds.
 6. **In production** — StarkNet, StarkEx, Risc Zero, Miden (formerly Polygon Miden).
+7. **Challenge** — write a cheating prover in Python against the same toy verifier and measure its success rate. See [Challenge: make the verifier accept a broken trace](#challenge-make-the-verifier-accept-a-broken-trace).
 
 ## Architecture
 
@@ -121,6 +124,9 @@ Arithmetic is over `p = 3·2^30 + 1 = 3221225473`, the field from StarkWare’s 
 | `src/stark.ts` | AIR, prover, verifier, real FRI; plus `airAnalysis` / `quotientAnalysis` / `friDemo` / `friFromTrace` for the exhibits |
 | `src/soundness.ts` | Pure, fail-closed FRI query references and error ledger |
 | `src/main.ts` | DOM wiring only (no cryptography) |
+| `src/challenge/broken-trace.ts` | The Challenge game: commits the student's trace and layers with the lab's own functions and judges the checked positions |
+| `src/student-challenge.ts`, `src/challenge-main.ts` | The Challenge panel and its mount below the exhibits |
+| `python/` | The take-home Python kit for the Challenge |
 
 ### What is real vs simplified
 
@@ -135,6 +141,26 @@ Arithmetic is over `p = 3·2^30 + 1 = 3221225473`, the field from StarkWare’s 
 - **Giacomo Fenzi and Antonio Sanso (2025):** *Small-field hash-based SNARGs are less sound than conjectured*, [ePrint 2025/2197](https://eprint.iacr.org/2025/2197), revision 2 dated 2026-04-09. Sections 3–4 explain the list-size-dependent attack. Its concrete example uses a sextic extension over a 31-bit base field, rate 1/2 and much larger parameters. This lab uses one prime field directly at rate 1/8, so the paper is context for cautious labels—not a demonstrated attack on this implementation.
 - **Albert Garreta, Nicolas Mohnblatt and Benedikt Wagner (2025):** *A Simplified Round-by-round Soundness Proof of FRI*, [ePrint 2025/1993](https://eprint.iacr.org/2025/1993), v4 dated 2026-08-25 (current ePrint revision posted 2026-09-25). Lemma 2.4 bounds the cited Reed–Solomon MCA term only for `θ < 1−√ρ`; Sections 3.1–3.2 distinguish IOP, round-by-round and BCS requirements; Construction 4.4 fixes the FRI model; Theorem 5.2 gives every fold error plus query error `(1−min{θ,δ})^t`; Section 5.4 discusses the resulting parameters and limits.
 
+## Challenge: make the verifier accept a broken trace
+
+The page ends with a Challenge for students (Forge, Advanced). The student's Python program `def forge(oracle) -> list:` plays the prover against this lab's toy verifier, with a trace of 8 rows, 64 points (rate 1/8) and 3 folds:
+
+- `oracle.info()` (free, up to 8 calls) gives the prime `p = 3221225473`, the generator and offset 5 and the sizes.
+- `oracle.commit_trace(trace)` takes 8 trace values. The game interpolates, extends and commits them exactly as `prove()` does, and returns the Merkle root and the 64 composition values that the verifier will recompute.
+- `oracle.commit_layer(values)` takes FRI layers 0, 1 and 2 (64, 32 and 16 values) in order and returns each folding challenge from the lab's Fiat–Shamir rule.
+- The program returns the final layer: a list of 8 whole numbers from 0 to p − 1.
+
+A game is won when (1) the trace differs from the one valid trace 1, 1, 2, 3, 5, 8, 13, 21, (2) the 8 final values are equal, and at every checked position (3) layer 0 matches the composition value and (4) every fold lands on the next committed value. The positions are judged with the lab's own `compositionValue` and `friFold` along the verifier's chain. Every result also reports what the lab's real `verify()` says about the same commitments at its own 8 Fiat–Shamir positions.
+
+| Exercise | The verifier | Predicted success of the worked program |
+| --- | --- | --- |
+| The verifier names its positions too early | announces its 8 positions in `info()` before anything is committed | 100%: layer 0 is the polynomial of degree below 8 through the composition values at exactly those positions |
+| The verifier chooses after you commit | checks q positions (the program calls `oracle.choose_queries(q)` first, q from 1 to 8), drawn with fresh randomness after the answer | (1/8)^q: 12.5% for q = 1, about 1.6% for q = 2, about 1 in 16.8 million for q = 8 |
+
+The worked program agrees with the composition values at exactly 8 of the 64 positions while every fold holds, so one checked position passes with chance 8/64. Cheating in a later layer gives the same share. That rate equals the capacity-model term ρ^q that Exhibit 4 classifies as a heuristic query term. It is not a limit for every program: each folding challenge comes from the prover's own commitments, so a program that changes one spare value of layer 0 until the first challenge puts 5 folded values on a polynomial of degree below 4 passes 10 of the 64 positions (one test needed 11,589 tries). The worked solution of the second exercise explains this. The Challenge measures one cheating program on this toy; it does not establish a soundness bound. The starters are honest provers of a broken trace and win no game; a program that interpolates through positions other than the announced ones wins with chance (1/8)^8.
+
+The downloadable Python kit (`stark-tower-python-kit.zip`, built from `python/`) plays the same games offline: two starters, two worked solutions, a separate standard-library version of the game in `oracle.py`, `run_game.py`, and tests against a fixture that an independent `hashlib` script computed. Run `python3 run_game.py starters/announced_queries.py` inside the kit.
+
 ## Testing
 
 ```bash
@@ -143,6 +169,21 @@ npm run typecheck  # tsc --noEmit
 ```
 
 `npm test` asserts that honest proofs are accepted, the fixed tampered fixtures are rejected through their observed final-code failure (not recomputation), flipped Merkle leaves are rejected, public protocol parameters and malformed scalar encodings fail closed, structurally malformed proofs fail closed, the soundness ledger validates inputs and refuses incomplete bounds, stale interactive evidence is retired, and every exhibit behaves correctly in a headless DOM. `npm run test:mutations` verifies that the gates catch removed heuristic labels, the wrong query formula, omitted fold-error completeness and final-membership-only acceptance.
+
+## Build & Verify
+
+```bash
+npm ci
+npm run typecheck                  # tsc --noEmit
+npm test                           # 10 Python kit tests, the crypto self-test, the jsdom smoke test,
+                                   # the claim-language checks, then 9 Vitest tests of the Challenge
+npm run test:mutations             # 4 focused soundness mutations, each caught by its owning assertion
+npm run test:challenge-mutations   # 61 deliberate mistakes in the Challenge game, each caught by its named test
+npm run build                      # reading-list, publish-request and maintenance checks, then vite build
+npm run test:a11y                  # Playwright: 2 accessibility gates, 23 claims tests, 16 Challenge tests
+```
+
+`npm test` first runs `python3 -B -m unittest discover -s python/tests` for the kit, then `scripts/test.mjs` (unchanged), then `vitest run src/challenge`. The accessibility gate also scans a finished and a stopped Challenge. The Challenge panel is mounted by `src/challenge-main.ts`, a second module entry, because `scripts/test.mjs` bundles `src/main.ts` with esbuild for the jsdom test.
 
 ---
 

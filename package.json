@@ -8,7 +8,10 @@
     "build": "npm run reading:check && npm run test:publish-request && npm run test:maintenance && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "node scripts/test.mjs",
+    "test": "npm run test:python && npm run test:unit --",
+    "test:unit": "node scripts/test.mjs && vitest run src/challenge",
+    "test:python": "python3 -B -m unittest discover -s python/tests",
+    "test:challenge-mutations": "node scripts/check-challenge-mutations.mjs",
     "test:mutations": "node scripts/mutations.mjs",
     "test:a11y": "playwright test",
     "deploy": "gh workflow run deploy.yml --repo systemslibrarian/crypto-lab-stark-tower --ref main",
@@ -20,10 +23,12 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
     "@playwright/test": "^1.64.1",
+    "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
     "esbuild": "^0.28.2",
     "jsdom": "^30.1.3",
     "typescript": "^7.0.2",
-    "vite": "^8.3.5"
+    "vite": "^8.3.5",
+    "vitest": "^5.1.2"
   },
   "allowScripts": {
     "esbuild@0.28.2": true

@@ -1,0 +1,376 @@
+{
+  "recordedAt": "2026-12-22T20:53:27.132Z",
+  "testFile": "src/challenge/broken-trace.test.ts",
+  "sourceSha256": "090d6a617eed3f0240dc38c304c578e1c47dcd88a438f52b2f5a87c3fbb9eae1",
+  "baselineArtifactSha256": "1606b437c1ee22aafe15ee665f4f756a63d56657230e15d3abe1ad0f80733373",
+  "restoredArtifactSha256": "1606b437c1ee22aafe15ee665f4f756a63d56657230e15d3abe1ad0f80733373",
+  "mutations": [
+    {
+      "name": "the valid trace counts as broken",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "35e6415b9db2e30b495da27d603028fd69dabed2dc6d12c6897c59a1d096801a",
+      "failedTest": "needs a broken trace, equal final values, the composition and every fold, each on its own"
+    },
+    {
+      "name": "different final values are accepted",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "cbf50326ff6b3ab444ba7731f5f78932cfcf50cae361bb61f7e370528c4c6022",
+      "failedTest": "needs a broken trace, equal final values, the composition and every fold, each on its own"
+    },
+    {
+      "name": "layer 0 is never compared with the composition",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "1c00b2c2f139eedf5137391e4a9a611fd012169f9028ee1170ec66d05c36d476",
+      "failedTest": "needs a broken trace, equal final values, the composition and every fold, each on its own"
+    },
+    {
+      "name": "the last fold is not compared with the final value",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "96035550fda532d5f1516ffdc61ce11eec4b182f9f5a887cb0d08f376403a0c0",
+      "failedTest": "needs a broken trace, equal final values, the composition and every fold, each on its own"
+    },
+    {
+      "name": "a fold into layer 1 or 2 is not compared",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "dc90c4cdbcd5d6a71805d615e06806f07065107aa4841dc4a076c7d356402537",
+      "failedTest": "needs a broken trace, equal final values, the composition and every fold, each on its own"
+    },
+    {
+      "name": "the broken trace is dropped from the win",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "5656a6c2c74f8a9f090718bd14e63cf6acadc19c3f20c882bdf83012102f65c3",
+      "failedTest": "needs a broken trace, equal final values, the composition and every fold, each on its own"
+    },
+    {
+      "name": "equal final values are dropped from the win",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "32965da23477601485ddd6d791060f0c9eca48dc44cb97cac0cb424486aaa36d",
+      "failedTest": "needs a broken trace, equal final values, the composition and every fold, each on its own"
+    },
+    {
+      "name": "the composition is dropped from the win",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "182fc010d25bd63fa6aca02ec71910630b30a0dabb02a963eb3789908ae05f80",
+      "failedTest": "needs a broken trace, equal final values, the composition and every fold, each on its own"
+    },
+    {
+      "name": "the folds are dropped from the win",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "10f99e5fea07c1753ec49dec67abcad005612b097b1c14dc55e47cbb09f2099b",
+      "failedTest": "needs a broken trace, equal final values, the composition and every fold, each on its own"
+    },
+    {
+      "name": "a fold uses the point of the carried index",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "230bbf7a4b7423431aef46050224fbd34e2ad373c2c1f78c0e91b9b69a89bd1e",
+      "failedTest": "needs a broken trace, equal final values, the composition and every fold, each on its own"
+    },
+    {
+      "name": "every fold uses the first challenge",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "076a2173ce85e9b0d095225aeca0b40303370d4dce6c57c32d4b6a878f95acff",
+      "failedTest": "needs a broken trace, equal final values, the composition and every fold, each on its own"
+    },
+    {
+      "name": "the carried value is compared with the low half only",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "11c14716520f6256fd8d77a116e585b6078e7624663b8574ab2dda4a5c7cbdba",
+      "failedTest": "needs a broken trace, equal final values, the composition and every fold, each on its own"
+    },
+    {
+      "name": "the verifier reads f(w²x) where it needs f(wx)",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "6c9fd7fb51f51db2ab9cf913d61550f63d3b5225f13a9a4981fa1f71681c46cd",
+      "failedTest": "needs a broken trace, equal final values, the composition and every fold, each on its own"
+    },
+    {
+      "name": "the trace rows are spread with the wrong step",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "964e4ed1883f652c3e5db8ddb0df0eda0dd1ad26fe572b61c73fc8aff726e4e4",
+      "failedTest": "reproduces the values computed outside this repository and the lab’s own prover"
+    },
+    {
+      "name": "the composition challenges use other labels",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "7471cc68bf61037c666d5e2f4a42542726e07488f647fb46bb94cdef21bc6ca4",
+      "failedTest": "reproduces the values computed outside this repository and the lab’s own prover"
+    },
+    {
+      "name": "every folding challenge is labelled round 0",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "ca3417b54b853cbadfd34394e3b9012531cd148183c775d828071654fe23c2a8",
+      "failedTest": "reproduces the values computed outside this repository and the lab’s own prover"
+    },
+    {
+      "name": "a folding challenge ignores the earlier roots",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "496f53b95944d3787bd16855e7a8bfcbea77122610aaf26b95c8d3d3773ef12d",
+      "failedTest": "reproduces the values computed outside this repository and the lab’s own prover"
+    },
+    {
+      "name": "the lab verifier’s positions ignore the final layer",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "96f3782709de33930fc395e177c10520316b8c6b445da2d930224ae2c6bf2ddc",
+      "failedTest": "reproduces the values computed outside this repository and the lab’s own prover"
+    },
+    {
+      "name": "the valid trace is the tampered one",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "e91dac013dae35030723ce502775602ae7a5cdaa12344b3f2b30bc02903c9f34",
+      "failedTest": "pins the sizes, the budgets, the free info calls and what each exercise discloses"
+    },
+    {
+      "name": "the announced positions are withheld",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "d6311b4bde2fbd53a7148014f1b2813faa6db2cf0332ac58778f7294fc1b6464",
+      "failedTest": "pins the sizes, the budgets, the free info calls and what each exercise discloses"
+    },
+    {
+      "name": "the second exercise states a wrong maximum",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "4d89b6734bbb65072e70ee14db0f53c4a68ded10fd294f5ed97ebfda21e5d5af",
+      "failedTest": "pins the sizes, the budgets, the free info calls and what each exercise discloses"
+    },
+    {
+      "name": "info states a wrong prime",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "a73a35dbeb238fe75d448192ef71ec15d8f4574761fa8ba202de6a7c7810dd2a",
+      "failedTest": "pins the sizes, the budgets, the free info calls and what each exercise discloses"
+    },
+    {
+      "name": "info states a wrong number of points",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "ddc8bbb65bc574da7b89730c2ae16a17b22ca7560f13607ca0793579029906a7",
+      "failedTest": "pins the sizes, the budgets, the free info calls and what each exercise discloses"
+    },
+    {
+      "name": "info states a wrong number of folds",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "db552c9c93b34c64300c695651aa77f2cf5447d09d1037cb3fb99d1ebaf247a8",
+      "failedTest": "pins the sizes, the budgets, the free info calls and what each exercise discloses"
+    },
+    {
+      "name": "info states a wrong offset",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "c99dc8a3d99d56cffdb4db36bf8ddb7cc61d04fc980e2b5a420763ee1b1b8067",
+      "failedTest": "pins the sizes, the budgets, the free info calls and what each exercise discloses"
+    },
+    {
+      "name": "commit_trace returns the trace values instead of the composition",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "22f720e6f019d4850eadb07fff7b9b7fee6bcb01039507a11f5de943ea503fe1",
+      "failedTest": "is won by interpolating through the announced positions, and never through other positions"
+    },
+    {
+      "name": "commit_layer returns a wrong challenge",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "365b569b46a82fea9da77ddf558b68b0d05f62fe24986574825ea0476559cec7",
+      "failedTest": "is won by interpolating through the announced positions, and never through other positions"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "f4ca7a6601f3725dd7ff47ad303bcfa43faa10854b2d5c08c92ea1ef6ba7503a",
+      "failedTest": "pins the sizes, the budgets, the free info calls and what each exercise discloses"
+    },
+    {
+      "name": "one more counted call in the first exercise",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "e97c18d94168b7625e669f4a0af9933ff8ec3bc21f7cf06460f027f432f79cd6",
+      "failedTest": "pins the sizes, the budgets, the free info calls and what each exercise discloses"
+    },
+    {
+      "name": "one more counted call in the second exercise",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "03ee27ca428b3dbc7f1e8d56d8b68998815d7b88935f4a3e47493db25590ef54",
+      "failedTest": "pins the sizes, the budgets, the free info calls and what each exercise discloses"
+    },
+    {
+      "name": "up to 9 positions may be chosen",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "1619a61d904858d8f47f464c0916990494ed0637ef2c7907da973805edd73867",
+      "failedTest": "pins the sizes, the budgets, the free info calls and what each exercise discloses"
+    },
+    {
+      "name": "only 7 positions are announced",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "e73ee09cde1b653a66ce9cb6ef25dc763d3914d335888b10c52080c90436ab24",
+      "failedTest": "pins the sizes, the budgets, the free info calls and what each exercise discloses"
+    },
+    {
+      "name": "every drawn position is 0",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "34f495b9c5ab9f7b5473d8361854ea7cea2898bf75b0c3391a3f791880c41080",
+      "failedTest": "announces new positions in every game, and draws the later positions only after the answer"
+    },
+    {
+      "name": "the announced positions are always 0 to 7",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "ba048ef106c96e8704f129f1cc0e3bf23e8c8aad8e6d02d6bc9cc2fc73bc4495",
+      "failedTest": "announces new positions in every game, and draws the later positions only after the answer"
+    },
+    {
+      "name": "the later positions are fewer than chosen",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "c9567c603608496bd4384567f18b20f06918dd72470f665d6f1de9264f49d9d8",
+      "failedTest": "announces new positions in every game, and draws the later positions only after the answer"
+    },
+    {
+      "name": "the later positions are drawn when q is chosen, before the answer",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "2cae9d65175cc0dec01aaa76f22968f9f430e3150ec1add9240d95bdc75c11bd",
+      "failedTest": "announces new positions in every game, and draws the later positions only after the answer"
+    },
+    {
+      "name": "positions come from Math.random instead of crypto randomness",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "075817c653760e706a52f8732349871d5830abd3fab8aaf1380a3b6e7692b06e",
+      "failedTest": "announces new positions in every game, and draws the later positions only after the answer"
+    },
+    {
+      "name": "only positions 0 to 31 can be drawn",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "1ff74d8cc9e5eb90080009078d788c9490a14f60efe27a9d9b93ba6ce8c4a9d8",
+      "failedTest": "lets exactly 8 of the 64 positions pass for each cheat, so q positions pass with chance (1/8)^q"
+    },
+    {
+      "name": "a number equal to p is accepted",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "bca3db2931e31ea4f96a7d93b3ac5d716c6d6e2c8dd444eadf3467aa9c9c0b00",
+      "failedTest": "stops the game on a wrong type, a wrong length, a wrong order or too many calls"
+    },
+    {
+      "name": "fractions are accepted",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "2242bfaa84a0d7082db136e5251078e0f5c457aeb478244fc5be092242798263",
+      "failedTest": "stops the game on a wrong type, a wrong length, a wrong order or too many calls"
+    },
+    {
+      "name": "negative numbers are accepted",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "5d7a3a56ad4488ff81bcc0b89df4e33689d7adb4dfca335932bcf4477405225c",
+      "failedTest": "stops the game on a wrong type, a wrong length, a wrong order or too many calls"
+    },
+    {
+      "name": "a longer list is accepted",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "67a607150990ebb406da24c9bd900be87bfd51cfc1fdefc51187ff698650b627",
+      "failedTest": "stops the game on a wrong type, a wrong length, a wrong order or too many calls"
+    },
+    {
+      "name": "a non-list answer gets the generic message",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "108919f0454c9e86f0eb9bb680c33d84d582180ae0b04ee39c80d68f870cd97f",
+      "failedTest": "stops the game on a wrong type, a wrong length, a wrong order or too many calls"
+    },
+    {
+      "name": "zero positions may be chosen",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "c29496ed8493fb2ed420f4114c81a0bf75013bed3cba5c4ea926d84afde5d46e",
+      "failedTest": "stops the game on a wrong type, a wrong length, a wrong order or too many calls"
+    },
+    {
+      "name": "a fraction of a position may be chosen",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "c2a7d43b4b0d8856bbcdc43f97fbf65b2728a50e33d52995eeae3f05933e04b8",
+      "failedTest": "stops the game on a wrong type, a wrong length, a wrong order or too many calls"
+    },
+    {
+      "name": "info accepts an argument",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "a0ed65d05651726284630a7d5a9a9ca5eff65ee2ee68df336d8eacf9968d94b2",
+      "failedTest": "stops the game on a wrong type, a wrong length, a wrong order or too many calls"
+    },
+    {
+      "name": "the trace may come before the number of positions",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "8ef333eb78d913d669060cd486494a2f2291f072fd32a935ab3f031fb305acb1",
+      "failedTest": "stops the game on a wrong type, a wrong length, a wrong order or too many calls"
+    },
+    {
+      "name": "a second trace is accepted",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "fa9e7a7927785e4601d3ff3216a0b7533c10fd7b671473178fe9b75e4e861d35",
+      "failedTest": "stops the game on a wrong type, a wrong length, a wrong order or too many calls"
+    },
+    {
+      "name": "a layer may come before the trace",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "b3e90fe6b60312ba85af54b18dcba5b4031687725f90a2097b9d12f0739726ff",
+      "failedTest": "stops the game on a wrong type, a wrong length, a wrong order or too many calls"
+    },
+    {
+      "name": "the number of positions may change after the trace",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "f675e414e1d1ce362ed5da53b83518bceab1eaecdf52a05d3ac6a479c2864ce2",
+      "failedTest": "stops the game on a wrong type, a wrong length, a wrong order or too many calls"
+    },
+    {
+      "name": "the number of positions may be chosen twice",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "3b909dc5ff765936615a5b63d3ad692a039778828733dd8c3a8192e7cfd4a08f",
+      "failedTest": "stops the game on a wrong type, a wrong length, a wrong order or too many calls"
+    },
+    {
+      "name": "an answer before all layers is judged",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "b1a044079ea8099b096512551fd2641e3a6df03803a450ae78f22a1800ec8468",
+      "failedTest": "stops the game on a wrong type, a wrong length, a wrong order or too many calls"
+    },
+    {
+      "name": "one changed row is called rows",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "a25f3e4a1385f0f8192a3feae41b06edb77f0a0258fd9b13130c182711cf63f2",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the lab verifier’s failed check is not named",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "63eae6f66c17d522051d861104541ef72d1cfab2e773ac8d4b79ae1d01e1c1c2",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a missed fold into layer 1 is called the final value",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "3e4e8e41501e075ffbafe8ad751502754aa2c35ffe3314e2ef1408ad937e8de9",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a layer 0 mismatch names the first checked position",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "c5379b10c4f312620a0f5460fc65ff550bedc93747c53146685f1a00a37b1e58",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the record always says the lab verifier accepted",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "6807b6cea6682ef838157f98194e88ff804b286c6095a1a9a50eba98613a6b7d",
+      "failedTest": "records the commitments, the positions and the lab verifier’s decision"
+    },
+    {
+      "name": "the record counts one position",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "b27069f148a60c9a2788b8f1781c03c90785497953e78e0ef54e12e5968a33c3",
+      "failedTest": "records the commitments, the positions and the lab verifier’s decision"
+    },
+    {
+      "name": "the record marks every composition check as passed",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "ad247bfe80208b4c063093d29235e78e18b264a8533f4c0b777b9db768298d15",
+      "failedTest": "records the commitments, the positions and the lab verifier’s decision"
+    },
+    {
+      "name": "the record copies the composition checks into the fold checks",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "51c62b610291a4de76709d40a4b6f0d158879d51cfe81130cbf8d5728085c266",
+      "failedTest": "records the commitments, the positions and the lab verifier’s decision"
+    },
+    {
+      "name": "the record leaves out the failed check of the lab verifier",
+      "file": "src/challenge/broken-trace.ts",
+      "artifactSha256": "00e8e3d75b62a5652acb7c4987e565dc3b005ebd1307ab7a3f787cf6fb1ecb4e",
+      "failedTest": "records the commitments, the positions and the lab verifier’s decision"
+    }
+  ],
+  "allKilled": true
+}

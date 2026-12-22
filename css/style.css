@@ -601,3 +601,62 @@ html[data-theme='light'] .zk-true { color: #0a6e49; }
 #further-reading ul { padding-left: 1.25rem; list-style: disc; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--tx); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+/* The shared stylesheet draws the callout, its link and the two badges with --accent. */
+.challenge-callout, #challenge { --accent: var(--acc2); }
+#app > .challenge-callout {
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--acc2) 9%, var(--surf));
+  font-family: var(--sans);
+  font-size: 15px;
+}
+#app > .challenge-callout a { color: var(--acc2); font-weight: 700; text-underline-offset: 0.18em; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--elev);
+  --student-surface: var(--surf);
+  --student-surface-2: var(--elev);
+  --student-surface-3: var(--bord);
+  --student-border: var(--bord);
+  /* Controls draw their edge with --ctl, as the lab's own buttons and selects do (3:1 or more). */
+  --student-border-strong: var(--ctl);
+  --student-text: var(--tx);
+  --student-text-dim: var(--tx2);
+  --student-text-muted: var(--tx2);
+  --student-accent: var(--acc);
+  --student-accent-hover: var(--acc2);
+  --student-accent-ink: var(--on-accent);
+  --student-neutral: var(--tx);
+  --student-neutral-bg: var(--elev);
+  --student-ok: var(--ok-strong);
+  --student-ok-bg: color-mix(in srgb, var(--ok) 12%, var(--surf));
+  --student-ok-ink: var(--tx);
+  --student-warning: var(--warn-strong);
+  --student-warning-bg: color-mix(in srgb, var(--warn) 12%, var(--surf));
+  --student-alarm: var(--err-strong);
+  --student-alarm-bg: color-mix(in srgb, var(--err) 12%, var(--surf));
+  --student-alarm-ink: var(--tx);
+  --student-mono: var(--mono);
+  --student-display: var(--sans);
+  box-sizing: border-box;
+  /* The same outer width as the exhibits inside .site-shell and .wrap. */
+  width: min(1040px, calc(100% - 40px));
+  margin: 0 auto 26px;
+  padding: 20px 22px;
+  border: 1px solid var(--bord);
+  border-radius: 10px;
+  scroll-margin-top: 5rem;
+}
+@media (max-width: 640px) { #challenge { width: calc(100% - 28px); padding: 16px; } }
+/* The primary button keeps the lab's own blue with white text, also on hover. */
+#challenge .action-btn.primary:hover { background-color: var(--acc); filter: brightness(1.05); }
+/* This stylesheet resets every margin and padding; give lists and paragraphs in the panel room again. */
+#challenge :is(ul, ol) { padding-left: 1.25rem; }
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+/* Many code fonts draw "->", "<=" and "==" as one sign that a beginner cannot type. */
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
