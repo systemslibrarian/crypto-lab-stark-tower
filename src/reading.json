@@ -49,5 +49,21 @@
     "linkLabel": "Author-hosted report",
     "noDoiReason": "No DOI has been verified for the cited ePrint report. The author-hosted copy’s title page is dated 6 March 2018; no file-equivalence claim with later archive revisions is made.",
     "note": "Original STARK construction report for the overall proof-system context; the separate FRI and hash-tree references address individual layers."
+  },
+  {
+    "label": "List-size attack on hash-based SNARG soundness",
+    "citation": "Giacomo Fenzi, Antonio Sanso. Small-field hash-based SNARGs are less sound than conjectured. IACR Communications in Cryptology, vol. 3, no. 3, 2026.",
+    "doi": "10.62056/akdkmpxqi",
+    "catalogId": "CL145",
+    "checkedUtc": "2026-12-23",
+    "note": "Gives a generic attack on a toy hash-based protocol whose success grows with the code's list size, and shows that over a small base field the soundness error exceeds what capacity-style conjectures predict. It is why Exhibit 4 calls its capacity arithmetic a heuristic query term and not a security level, although this lab's single prime field is not the small-field setting the paper attacks."
+  },
+  {
+    "label": "Weak Fiat–Shamir attacks on deployed proof systems",
+    "citation": "Quang Dao, Jim Miller, Opal Wright, Paul Grubbs. Weak Fiat-Shamir Attacks on Modern Proof Systems. 2023 IEEE Symposium on Security and Privacy (SP), pp. 199–216, 2023.",
+    "doi": "10.1109/sp46215.2023.10179408",
+    "catalogId": "EP2023-0691",
+    "checkedUtc": "2026-12-23",
+    "note": "Finds 30 open-source implementations that apply Fiat–Shamir in its weak form, across 12 proof systems, and gives knowledge-soundness attacks on Bulletproofs, Plonk, Spartan and Wesolowski's VDF. The first Challenge exercise, where the verifier names its positions before anything is committed, shows in its simplest form why every challenge must depend on what the prover has already sent."
   }
 ]

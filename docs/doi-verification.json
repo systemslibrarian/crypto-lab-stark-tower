@@ -102,6 +102,39 @@
       "editionNote": "CRYPTO 1986 proceedings published in 1987. Crossref omits the year; the year follows the publisher citation, not the later online archive date.",
       "catalogRowAtCheck": 38627,
       "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Bibliographic work/edition identity only."
+    },
+    {
+      "doi": "10.62056/akdkmpxqi",
+      "title": "Small-field hash-based SNARGs are less sound than conjectured",
+      "authors": [
+        "Giacomo Fenzi",
+        "Antonio Sanso"
+      ],
+      "year": 2026,
+      "venue": "IACR Communications in Cryptology, vol. 3, no. 3",
+      "publisher": "International Association for Cryptologic Research",
+      "citation": "Giacomo Fenzi, Antonio Sanso. Small-field hash-based SNARGs are less sound than conjectured. IACR Communications in Cryptology, vol. 3, no. 3, 2026.",
+      "catalogId": "CL145",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.62056/akdkmpxqi",
+      "editionNote": "OpenAlex dates the journal article 2026-10-26; the catalog year 2025 follows the earlier ePrint 2025/2197. Title, first author and DOI match the catalog row."
+    },
+    {
+      "doi": "10.1109/sp46215.2023.10179408",
+      "title": "Weak Fiat-Shamir Attacks on Modern Proof Systems",
+      "authors": [
+        "Quang Dao",
+        "Jim Miller",
+        "Opal Wright",
+        "Paul Grubbs"
+      ],
+      "year": 2023,
+      "venue": "2023 IEEE Symposium on Security and Privacy (SP), pp. 199–216",
+      "publisher": "IEEE Computer Society",
+      "citation": "Quang Dao, Jim Miller, Opal Wright, Paul Grubbs. Weak Fiat-Shamir Attacks on Modern Proof Systems. 2023 IEEE Symposium on Security and Privacy (SP), pp. 199–216, 2023.",
+      "catalogId": "EP2023-0691",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp46215.2023.10179408"
     }
   ],
   "catalogSelection": {

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "snark-arena",
+    "title": "SNARK Arena"
+  },
+  {
+    "id": "zk-arena",
+    "title": "ZK Arena"
+  },
+  {
+    "id": "bulletproofs",
+    "title": "Bulletproofs"
+  },
+  {
+    "id": "mpcith-sign",
+    "title": "MPCitH Sign"
+  },
+  {
+    "id": "zk-proof-lab",
+    "title": "ZK Proof Lab"
+  }
+]

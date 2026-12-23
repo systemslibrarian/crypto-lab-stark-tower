@@ -563,18 +563,35 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Construction specifications and implementation references for the components named below.</p>
-    <ul>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
+    <ul role="list">
       <li><strong>SHA-2 component.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The defining SHA-256 and SHA-512 function specification for the hash component.</li>
       <li><strong>Original FRI low-degree test.</strong> Eli Ben-Sasson, Iddo Bentov, Yinon Horesh, Michael Riabzev. Fast Reed-Solomon Interactive Oracle Proofs of Proximity. ICALP 2018, LIPIcs 107, Article 14, 2018. <a href="https://doi.org/10.4230/LIPIcs.ICALP.2018.14" target="_blank" rel="noopener noreferrer">doi:10.4230/LIPIcs.ICALP.2018.14</a>. The original FRI construction supplies the low-degree proximity-test background used by the proof lesson. The lab’s finite parameters and particular transcript are separately scoped.</li>
       <li><strong>DEEP-FRI follow-on proof construction.</strong> Eli Ben-Sasson, Lior Goldberg, Swastik Kopparty, Shubhangi Saraf. DEEP-FRI: Sampling Outside the Box Improves Soundness. ITCS 2020, LIPIcs 151, Article 5, 2020. <a href="https://doi.org/10.4230/LIPIcs.ITCS.2020.5" target="_blank" rel="noopener noreferrer">doi:10.4230/LIPIcs.ITCS.2020.5</a>. DEEP-FRI is the primary follow-on reading for the FRI proximity-test design. It is an extension reading; the browser’s stated FRI teaching model does not implement the complete DEEP-FRI protocol.</li>
       <li><strong>Merkle hash-tree foundation.</strong> Ralph C. Merkle. A Digital Signature Based on a Conventional Encryption Function. Advances in Cryptology — CRYPTO ’87, LNCS 293, pp. 369–378, 1988. <a href="https://doi.org/10.1007/3-540-48184-2_32" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48184-2_32</a>. Merkle’s original hash-tree construction supplies the commitment and authentication-path layer used for queried trace and FRI values. It is distinct from the polynomial proximity test.</li>
       <li><strong>Original Fiat–Shamir approach.</strong> Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 186–194, 1987. <a href="https://doi.org/10.1007/3-540-47721-7_12" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-47721-7_12</a>. The original Fiat–Shamir approach supplies the historical challenge-from-hash background. The complete STARK transcript and modern non-interactive proof analysis require their own encodings and arguments; this reference does not certify the toy composition.</li>
       <li><strong>Transparent proof construction.</strong> Eli Ben-Sasson, Iddo Bentov, Yinon Horesh, Michael Riabzev. Scalable, transparent, and post-quantum secure computational integrity. Cryptology ePrint Archive, Report 2018/046, 2018. <a href="https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf" target="_blank" rel="noopener noreferrer">Author-hosted report</a>. Original STARK construction report for the overall proof-system context; the separate FRI and hash-tree references address individual layers.</li>
+      <li><strong>List-size attack on hash-based SNARG soundness.</strong> Giacomo Fenzi, Antonio Sanso. Small-field hash-based SNARGs are less sound than conjectured. IACR Communications in Cryptology, vol. 3, no. 3, 2026. <a href="https://doi.org/10.62056/akdkmpxqi" target="_blank" rel="noopener noreferrer">doi:10.62056/akdkmpxqi</a>. Gives a generic attack on a toy hash-based protocol whose success grows with the code&#39;s list size, and shows that over a small base field the soundness error exceeds what capacity-style conjectures predict. It is why Exhibit 4 calls its capacity arithmetic a heuristic query term and not a security level, although this lab&#39;s single prime field is not the small-field setting the paper attacks.</li>
+      <li><strong>Weak Fiat–Shamir attacks on deployed proof systems.</strong> Quang Dao, Jim Miller, Opal Wright, Paul Grubbs. Weak Fiat-Shamir Attacks on Modern Proof Systems. 2023 IEEE Symposium on Security and Privacy (SP), pp. 199–216, 2023. <a href="https://doi.org/10.1109/sp46215.2023.10179408" target="_blank" rel="noopener noreferrer">doi:10.1109/sp46215.2023.10179408</a>. Finds 30 open-source implementations that apply Fiat–Shamir in its weak form, across 12 proof systems, and gives knowledge-soundness attacks on Bulletproofs, Plonk, Spartan and Wesolowski&#39;s VDF. The first Challenge exercise, where the verifier names its positions before anything is committed, shows in its simplest form why every challenge must depend on what the prover has already sent.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-snark-arena/">SNARK Arena</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-zk-arena/">ZK Arena</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-bulletproofs/">Bulletproofs</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-mpcith-sign/">MPCitH Sign</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/">ZK Proof Lab</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="site-footer">
     <div style="margin-bottom: 0.5rem;">Related demos:

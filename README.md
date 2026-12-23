@@ -92,14 +92,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-
-- [crypto-lab-snark-arena](https://systemslibrarian.github.io/crypto-lab-snark-arena/) — Groth16 and PLONK, the pairing-based SNARKs STARKs are contrasted against.
-- [crypto-lab-zk-arena](https://systemslibrarian.github.io/crypto-lab-zk-arena/) — side-by-side comparison of zk-SNARK and zk-STARK proof systems.
-- [crypto-lab-bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/) — transparent-setup range proofs via inner-product arguments.
-- [crypto-lab-mpcith-sign](https://systemslibrarian.github.io/crypto-lab-mpcith-sign/) — MPC-in-the-Head, a post-quantum signature built from zero-knowledge proofs.
-- [crypto-lab-zk-proof-lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/) — Schnorr commitments and Fiat-Shamir, the foundations of non-interactive proofs.
-
 ## Why the STARK-101 Field
 
 Arithmetic is over `p = 3·2^30 + 1 = 3221225473`, the field from StarkWare’s STARK-101 tutorial. Its multiplicative group has a subgroup of order `2^30`, supplying the large power-of-two domains used by this implementation. For the Mersenne prime `2^31 − 1`, the base-field multiplicative group has 2-adicity 1 and its largest power-of-two subgroup has order 2. [Circle STARKs](https://starkware.co/blog/circle-starks/) use a circle group over M31 to obtain larger domains.
@@ -195,13 +187,29 @@ npm run test:a11y                  # Playwright: 2 accessibility gates, 23 claim
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **SHA-2 component.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The defining SHA-256 and SHA-512 function specification for the hash component.
 - **Original FRI low-degree test.** Eli Ben-Sasson, Iddo Bentov, Yinon Horesh, Michael Riabzev. Fast Reed-Solomon Interactive Oracle Proofs of Proximity. ICALP 2018, LIPIcs 107, Article 14, 2018. [doi:10.4230/LIPIcs.ICALP.2018.14](https://doi.org/10.4230/LIPIcs.ICALP.2018.14). The original FRI construction supplies the low-degree proximity-test background used by the proof lesson. The lab’s finite parameters and particular transcript are separately scoped.
 - **DEEP-FRI follow-on proof construction.** Eli Ben-Sasson, Lior Goldberg, Swastik Kopparty, Shubhangi Saraf. DEEP-FRI: Sampling Outside the Box Improves Soundness. ITCS 2020, LIPIcs 151, Article 5, 2020. [doi:10.4230/LIPIcs.ITCS.2020.5](https://doi.org/10.4230/LIPIcs.ITCS.2020.5). DEEP-FRI is the primary follow-on reading for the FRI proximity-test design. It is an extension reading; the browser’s stated FRI teaching model does not implement the complete DEEP-FRI protocol.
 - **Merkle hash-tree foundation.** Ralph C. Merkle. A Digital Signature Based on a Conventional Encryption Function. Advances in Cryptology — CRYPTO ’87, LNCS 293, pp. 369–378, 1988. [doi:10.1007/3-540-48184-2_32](https://doi.org/10.1007/3-540-48184-2_32). Merkle’s original hash-tree construction supplies the commitment and authentication-path layer used for queried trace and FRI values. It is distinct from the polynomial proximity test.
 - **Original Fiat–Shamir approach.** Amos Fiat, Adi Shamir. How To Prove Yourself: Practical Solutions to Identification and Signature Problems. Advances in Cryptology — CRYPTO ’86, LNCS 263, pp. 186–194, 1987. [doi:10.1007/3-540-47721-7_12](https://doi.org/10.1007/3-540-47721-7_12). The original Fiat–Shamir approach supplies the historical challenge-from-hash background. The complete STARK transcript and modern non-interactive proof analysis require their own encodings and arguments; this reference does not certify the toy composition.
 - **Transparent proof construction.** Eli Ben-Sasson, Iddo Bentov, Yinon Horesh, Michael Riabzev. Scalable, transparent, and post-quantum secure computational integrity. Cryptology ePrint Archive, Report 2018/046, 2018. [Author-hosted report](https://starkware.co/wp-content/uploads/2022/05/STARK-paper.pdf). Original STARK construction report for the overall proof-system context; the separate FRI and hash-tree references address individual layers.
+- **List-size attack on hash-based SNARG soundness.** Giacomo Fenzi, Antonio Sanso. Small-field hash-based SNARGs are less sound than conjectured. IACR Communications in Cryptology, vol. 3, no. 3, 2026. [doi:10.62056/akdkmpxqi](https://doi.org/10.62056/akdkmpxqi). Gives a generic attack on a toy hash-based protocol whose success grows with the code's list size, and shows that over a small base field the soundness error exceeds what capacity-style conjectures predict. It is why Exhibit 4 calls its capacity arithmetic a heuristic query term and not a security level, although this lab's single prime field is not the small-field setting the paper attacks.
+- **Weak Fiat–Shamir attacks on deployed proof systems.** Quang Dao, Jim Miller, Opal Wright, Paul Grubbs. Weak Fiat-Shamir Attacks on Modern Proof Systems. 2023 IEEE Symposium on Security and Privacy (SP), pp. 199–216, 2023. [doi:10.1109/sp46215.2023.10179408](https://doi.org/10.1109/sp46215.2023.10179408). Finds 30 open-source implementations that apply Fiat–Shamir in its weak form, across 12 proof systems, and gives knowledge-soundness attacks on Bulletproofs, Plonk, Spartan and Wesolowski's VDF. The first Challenge exercise, where the verifier names its positions before anything is committed, shows in its simplest form why every challenge must depend on what the prover has already sent.
 
 <!-- END GENERATED FURTHER READING -->
 
-The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+The page and these lists share `src/reading.json` and `src/related.json`. Run `npm run reading:write` after editing either; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [SNARK Arena](https://systemslibrarian.github.io/crypto-lab-snark-arena/)
+- [ZK Arena](https://systemslibrarian.github.io/crypto-lab-zk-arena/)
+- [Bulletproofs](https://systemslibrarian.github.io/crypto-lab-bulletproofs/)
+- [MPCitH Sign](https://systemslibrarian.github.io/crypto-lab-mpcith-sign/)
+- [ZK Proof Lab](https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/)
+
+<!-- END GENERATED RELATED DEMOS -->
