@@ -135,7 +135,8 @@
   })();
 </script>
   <div class="site-shell">
-    <main class="wrap" id="app">
+    <div class="wrap">
+    <main id="app">
       <header class="cl-hero">
         <div class="cl-hero-main">
           <h1 class="cl-hero-title">STARK Tower</h1>
@@ -174,15 +175,17 @@
         </div>
       </section>
 
-      <nav class="toc" aria-label="Exhibits">
-        <a href="#exhibit-1">01 · Orientation</a>
-        <a href="#exhibit-2">02 · AIR</a>
-        <a href="#exhibit-q">02·5 · Quotient</a>
-        <a href="#exhibit-3">03 · FRI</a>
-        <a href="#exhibit-4">04 · Proof size</a>
-        <a href="#exhibit-5">05 · Prove &amp; verify</a>
-        <a href="#exhibit-6">06 · In production</a>
-        <a href="#challenge">Challenge</a>
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Orientation</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> AIR</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-q"><span class="exhibit-strip-num" aria-hidden="true">02·5</span> Quotient</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> FRI</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Proof size</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Prove &amp; verify</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-6"><span class="exhibit-strip-num" aria-hidden="true">06</span> In production</a></li>
+          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</a></li>
+        </ol>
       </nav>
 
       <section class="exhibit" id="exhibit-1" aria-labelledby="ex1-title">
@@ -555,11 +558,11 @@
           <li><a href="https://blog.ethereum.org/2026/12/06/bn254-security-warning">Ethereum Foundation BN254 warning</a> — the specific classical advisory and its stated limits.</li>
         </ul>
       </section>
-    </main>
-  </div>
 
-  <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
-  <!-- BEGIN GENERATED FURTHER READING -->
+      <section id="challenge" class="challenge-shell" aria-label="Challenge"></section>
+    </main>
+
+<!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
@@ -593,16 +596,11 @@
 
 <!-- END GENERATED RELATED DEMOS -->
 
-<footer class="site-footer">
-    <div style="margin-bottom: 0.5rem;">Related demos:
-      <a href="https://systemslibrarian.github.io/crypto-lab-snark-arena/">snark-arena</a> ·
-      <a href="https://systemslibrarian.github.io/crypto-lab-zk-arena/">zk-arena</a> ·
-      <a href="https://systemslibrarian.github.io/crypto-lab-bulletproofs/">bulletproofs</a> ·
-      <a href="https://systemslibrarian.github.io/crypto-lab-mpcith-sign/">mpcith-sign</a> ·
-      <a href="https://systemslibrarian.github.io/crypto-lab-zk-proof-lab/">zk-proof-lab</a>
+<footer class="scripture-footer">
+  <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
+</footer>
     </div>
-    Whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31
-  </footer>
+  </div>
 
   <script type="module" src="src/main.ts"></script>
   <script type="module" src="src/challenge-main.ts"></script>

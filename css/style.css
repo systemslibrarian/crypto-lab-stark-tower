@@ -170,7 +170,7 @@ pre.log:focus-visible {
 
 .resource-link:hover { border-color: var(--acc); color: var(--acc2); }
 
-.exhibit { margin: 0 0 26px; }
+.exhibit { margin: 0 0 26px; scroll-margin-top: 5rem; }
 .ex-row { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
 .ex-num { font-size: 11px; color: var(--tx2); letter-spacing: 0.1em; padding: 4px 9px; border: 1px solid var(--tx3); }
 .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; letter-spacing: 0.07em; padding: 4px 10px; border-radius: 3px; }
@@ -288,26 +288,55 @@ code {
   padding: 0.05em 0.35em;
 }
 
-.toc {
+/* The exhibit strip (the same in every lab). --strip-line is the cell boundary: the control-border colour, 3:1 or
+   more against the page and against a cell, hovered or not. Each cell draws its own top and left line; the list draws
+   the right and bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--ctl); margin: 1.25rem 0; }
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 22px;
-}
-.toc a {
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--surf);
+  color: var(--tx);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
   text-decoration: none;
-  color: var(--tx2);
-  border: 1px solid var(--bord);
-  border-radius: 999px;
-  padding: 6px 12px;
-  min-height: 34px;
-  display: inline-flex;
-  align-items: center;
+  cursor: pointer;
 }
-.toc a:hover { border-color: var(--acc); color: var(--acc2); }
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--tx2); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--acc2) 8%, var(--surf)); color: var(--tx); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--acc2); outline-offset: -2px; }
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--acc2); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
 
 .checkline {
   display: flex;
@@ -537,13 +566,6 @@ html[data-theme='light'] .zk-true { color: #0a6e49; }
   border-left: 3px solid var(--acc); padding-left: 10px;
 }
 
-.site-footer {
-  text-align: center;
-  padding: 1.5rem;
-  font-size: 0.85rem;
-  color: var(--tx3);
-  margin-top: 2rem;
-}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -585,21 +607,40 @@ html[data-theme='light'] .zk-true { color: #0a6e49; }
 .curve-comparison-note { margin-top: 1rem; }
 #ex1-title:focus-visible { outline: 2px solid var(--acc2); outline-offset: 4px; }
 
-#further-reading, #further-reading * { box-sizing: border-box; }
+/* The end of the page (the same in every lab): Further reading, Related demos, then the verse, in <main>'s column. */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
 #further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--bord);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--surf);
   color: var(--tx);
-  overflow-wrap: anywhere;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; list-style: disc; }
-#further-reading li + li { margin-top: 0.9rem; }
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--tx2); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; list-style: disc; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--bord);
+  border-radius: 999px;
+  color: var(--acc2);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--acc2); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--bord); color: var(--tx2); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
 #further-reading a { color: var(--tx); text-decoration: underline; text-underline-offset: 0.12em; }
 
 /* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
@@ -643,15 +684,14 @@ html[data-theme='light'] .zk-true { color: #0a6e49; }
   --student-mono: var(--mono);
   --student-display: var(--sans);
   box-sizing: border-box;
-  /* The same outer width as the exhibits inside .site-shell and .wrap. */
-  width: min(1040px, calc(100% - 40px));
-  margin: 0 auto 26px;
+  /* The last part of <main>: the column's full width, like the exhibits above it. */
+  margin: 0 0 26px;
   padding: 20px 22px;
   border: 1px solid var(--bord);
   border-radius: 10px;
   scroll-margin-top: 5rem;
 }
-@media (max-width: 640px) { #challenge { width: calc(100% - 28px); padding: 16px; } }
+@media (max-width: 640px) { #challenge { padding: 16px; } }
 /* The primary button keeps the lab's own blue with white text, also on hover. */
 #challenge .action-btn.primary:hover { background-color: var(--acc); filter: brightness(1.05); }
 /* This stylesheet resets every margin and padding; give lists and paragraphs in the panel room again. */
@@ -660,3 +700,6 @@ html[data-theme='light'] .zk-true { color: #0a6e49; }
 #challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
 /* Many code fonts draw "->", "<=" and "==" as one sign that a beginner cannot type. */
 #challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
+/* Chromium lays out a closed <details>'s content (content-visibility: hidden) without painting it, so the folded
+   worked solution measured as text below the verse. While closed, its content takes no layout. */
+#challenge details:not([open]) > :not(summary) { display: none; }

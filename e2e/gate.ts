@@ -152,7 +152,7 @@ export function watchPageErrors(page: Page): string[] {
  * Exactly one banner landmark: the shared bar.
  *
  * This page has two `<header>` elements — the shared `.cl-topbar` and the lab's
- * own `.cl-hero`. The hero sits inside `<main class="wrap" id="app">`, which
+ * own `.cl-hero`. The hero sits inside `<main id="app">`, which
  * scopes it out of the banner role on its own, and `index.html`'s
  * `dedupeBanner()` skips it for that reason (`el.closest('main, …')` returns
  * early). Asserting the OUTCOME rather than either mechanism means a change to
@@ -284,7 +284,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // WCAG-tagged, so `withTags(['wcag2a', …])` never runs it and a dangling
   // `href="#…"` is invisible to a green axe pass — which is how a skip link
   // pointing at nothing survived in a sibling lab in this fleet. Here it also
-  // covers the seven exhibit links in the `.toc` nav.
+  // covers the eight links in the exhibit strip (`nav.exhibit-strip`).
   const dangling = await page.evaluate(() =>
     Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'))
       .filter((a) => (a.getAttribute('href') ?? '').length > 1)
