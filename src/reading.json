@@ -56,7 +56,7 @@
     "doi": "10.62056/akdkmpxqi",
     "catalogId": "CL145",
     "checkedUtc": "2026-12-23",
-    "note": "Gives a generic attack on a toy hash-based protocol whose success grows with the code's list size, and shows that over a small base field the soundness error exceeds what capacity-style conjectures predict. It is why Exhibit 4 calls its capacity arithmetic a heuristic query term and not a security level, although this lab's single prime field is not the small-field setting the paper attacks."
+    "note": "Gives a toy protocol whose analysis captures most of the complexity of state-of-the-art hash-based SNARGs, and a generic attack whose success depends on the code's list size, and shows that for codes over an extension of a small base field the toy protocol's soundness error exceeds what capacity-style conjectures predict. Exhibit 4 cites its ePrint version as context for calling the capacity arithmetic a heuristic query term and not a security level; this lab's single prime field is not the small-field setting the paper attacks."
   },
   {
     "label": "Weak Fiat–Shamir attacks on deployed proof systems",
