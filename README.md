@@ -167,7 +167,7 @@ npm run typecheck  # tsc --noEmit
 ```bash
 npm ci
 npm run typecheck                  # tsc --noEmit
-npm test                           # 10 Python kit tests, the crypto self-test, the jsdom smoke test,
+npm test                           # 17 Python kit tests, the crypto self-test, the jsdom smoke test,
                                    # the claim-language checks, then 9 Vitest tests of the Challenge
 npm run test:mutations             # 4 focused soundness mutations, each caught by its owning assertion
 npm run test:challenge-mutations   # 61 deliberate mistakes in the Challenge game, each caught by its named test
